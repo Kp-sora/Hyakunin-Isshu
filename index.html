@@ -448,9 +448,11 @@ function fitKarutaGrid(){
  const cardH=best.cardW/.70;
  box.style.setProperty('--card-width',best.cardW+'px');
  box.style.setProperty('--card-height',cardH+'px');
- const longestCardText=Math.max(1,...cards.map(card=>Array.from(card.textContent||'').length));
- const fitFont=Math.floor((cardH-8)/Math.min(longestCardText,12)*.92);
- box.style.setProperty('--card-font',Math.max(7,Math.min(16,fitFont))+'px');
+ cards.forEach(card=>{
+  const charCount=Math.max(1,Array.from(card.textContent||'').length);
+  const fitFont=Math.floor((cardH-8)/Math.min(charCount,12)*.92);
+  card.style.setProperty('--card-font',Math.max(7,Math.min(16,fitFont))+'px');
+ });
 }
 window.addEventListener('resize',()=>{if(document.body.classList.contains('game-active'))requestAnimationFrame(fitKarutaGrid)});
 function selectKarutaCard(card){if(!gCurrent||card.classList.contains('taken'))return;if(card.dataset.poem===String(gCurrent.n)){takeGameCard(card,'you')}else{setGameFeedback('違う札です。読み上げを確認してください。',false);card.classList.add('wrong');setTimeout(()=>card.classList.remove('wrong'),500)}}
