@@ -3,7 +3,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>百人一首記憶アプリ v1.0.10</title>
+<title>百人一首記憶アプリ v1.0.11</title>
 <style>
 :root{--navy:#172b45;--navy2:#243f60;--gold:#c6a45b;--cream:#fbf8f0;--paper:#fffdf8;--ink:#263447;--muted:#718096;--line:#e8e2d6;--green:#287b60;--red:#b94b4b;--shadow:0 12px 34px #26344712}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f7f4ec,#edf1f5);color:var(--ink);font-family:"Yu Gothic UI","Meiryo",sans-serif;min-height:100vh}
@@ -134,6 +134,39 @@ body{background:#e8e1d1}header{display:none!important}main{max-width:none;width:
  .challenge-answer .choice{height:clamp(190px,30vh,250px);min-height:clamp(190px,30vh,250px);font-size:16px;padding:12px 8px}
 }
 
+
+/* v1.0.11: compact practice layout, delayed challenge marking, larger karuta cards */
+.practice-learning-layout{grid-template-columns:minmax(0,.82fr) minmax(0,1.45fr);gap:clamp(12px,2vw,26px);align-items:center}
+.practice-learning-layout .scene-column{gap:8px}
+.practice-learning-layout .practice-meaning{padding:10px 13px;font-size:13px;line-height:1.65}
+.practice-learning-layout .scene-art{height:clamp(170px,30vh,310px);max-width:none}
+.practice-learning-layout .practice-poem{padding:10px 12px;gap:8px}
+.practice-learning-layout .practice-verses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;align-items:stretch}
+.practice-learning-layout .verse-block{min-width:0;min-height:0;height:clamp(250px,48vh,410px);padding:10px 7px;display:grid;grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);justify-items:center;align-items:center;gap:4px}
+.practice-learning-layout .verse-label{grid-column:1;grid-row:1}
+.practice-learning-layout .verse-block h3{grid-column:1;grid-row:2;min-height:0;max-height:none;height:100%;margin:0 0 0 8px;font-size:clamp(16px,1.55vw,22px);line-height:1.75;letter-spacing:.08em}
+.practice-learning-layout .verse-block{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr)}
+.practice-learning-layout .verse-label{grid-column:1/-1}
+.practice-learning-layout .verse-block h3{grid-column:1;grid-row:2}
+.practice-learning-layout .verse-block .reading{grid-column:2;grid-row:2;align-self:center;writing-mode:vertical-rl;max-height:100%;font-size:11px;line-height:1.65;letter-spacing:.02em;margin-left:4px}
+.practice-learning-layout .practice-poem .author{margin-top:2px;font-size:12px}
+.practice-actions{margin-top:8px;gap:8px}
+.practice-actions button{min-width:110px;padding:9px 13px}
+#coptions .choice.selected{outline:3px solid var(--gold);outline-offset:1px;background:#f8f0dc}
+#cfeedback{margin:10px 0}
+.game-active .game-field{grid-template-columns:repeat(var(--karuta-cols,10),minmax(0,1fr))}
+.game-active .game-card{max-width:none;aspect-ratio:.70;height:auto;min-height:0;max-height:none;width:100%;font-size:var(--card-font,clamp(10px,1vw,16px));line-height:1.35;padding:5px 3px}
+@media(max-width:760px){
+ .practice-learning-layout{grid-template-columns:minmax(0,1fr);gap:8px}
+ .practice-learning-layout .scene-column{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:8px}
+ .practice-learning-layout .practice-meaning{font-size:12px;padding:8px}
+ .practice-learning-layout .scene-art{height:150px}
+ .practice-learning-layout .verse-block{height:260px}
+ .practice-learning-layout .verse-block h3{font-size:16px}
+ .practice-learning-layout .practice-verses{gap:6px}
+ .practice-actions{flex-wrap:wrap}
+ .game-active .game-card{font-size:clamp(8px,1.5vw,12px)}
+}
 </style><style id="v107-practice-cards">
 /* v1.0.8: two-column study, upper verse on the right, lower verse on the left */
 #pstudy .practice-learning-layout{display:grid!important;grid-template-columns:minmax(0,43%) minmax(0,57%)!important;gap:clamp(12px,1.7vw,28px)!important;align-items:stretch!important}
@@ -273,7 +306,7 @@ body{background:#e8e1d1}header{display:none!important}main{max-width:none;width:
 </section>
 <section class="hidden" id="challenge"><div class="panel"><div class="row between"><div><h2>チャレンジ</h2><p class="sub">覚えた歌を、時間を空けて思い出してみましょう。</p></div><button class="secondary" onclick="show('home')">ホーム</button></div>
 <div id="cselect"><h3>出題範囲</h3><div class="range-heading"><span>出題するグループ</span><span class="range-total" id="c-range-count">0首選択中</span></div><div class="groups" id="cgroups"></div><div class="toolbar"><button class="secondary" onclick="selectAll('c')">全て選択</button><button class="secondary" onclick="clearGroups('c')">選択解除</button></div><div class="notice">全20問：選択問題17問＋入力問題3問。入力問題は毎回3問です。</div><button onclick="startChallenge()">チャレンジ開始</button></div>
-<div class="hidden" id="cquiz"><div class="row between"><span class="pill" id="cnum"></span><span class="muted" id="ctype"></span></div><div class="challenge-layout"><div class="challenge-answer"><div class="choices" id="coptions"></div><div class="hidden" id="cinputbox"><input autocomplete="off" id="cinput" placeholder="下の句を入力（ひらがなでも可）"/><button onclick="submitTyped()" style="margin-top:10px">回答する</button></div></div><div class="poem challenge-prompt"><div class="number">上の句</div><h3 id="ckami"></h3></div></div><div id="cfeedback"></div><div class="toolbar"><button disabled="" id="cnext" onclick="challengeNext()">次の問題</button></div></div>
+<div class="hidden" id="cquiz"><div class="row between"><span class="pill" id="cnum"></span><span class="muted" id="ctype"></span></div><div class="challenge-layout"><div class="challenge-answer"><div class="choices" id="coptions"></div><div class="hidden" id="cinputbox"><input autocomplete="off" id="cinput" placeholder="下の句を入力（ひらがなでも可）"/><button onclick="submitTyped()" style="margin-top:10px">回答を選択</button></div></div><div class="poem challenge-prompt"><div class="number">上の句</div><h3 id="ckami"></h3></div></div><div id="cfeedback"></div><div class="toolbar"><button class="gold" disabled="" id="ccheck" onclick="checkChallengeAnswer()">答え合わせ</button><button disabled="" id="cnext" onclick="challengeNext()">次の問題</button></div></div>
 <div class="hidden" id="cresult"><h2>チャレンジ結果</h2><div class="result" id="cscore"></div><p id="cdetail"></p><div class="notice" id="cstreak"></div><h3>間違えた歌</h3><div class="list" id="cmistakes"></div><button onclick="show('home')">ホームに戻る</button></div>
 </div></section>
 <section class="hidden" id="game"><div class="panel"><div class="row between"><div><h2>かるたゲーム</h2><p class="sub">読み上げられた上の句に合う札を、場から探して取ります。</p></div><button class="secondary" onclick="show('home')">ホーム</button></div>
@@ -446,10 +479,12 @@ function practiceQuizShow(){if(pIndex>=pDeck.length){document.getElementById('pq
 function practiceQuizNext(){pIndex++;practiceQuizShow()}
 function norm(s){return s.normalize('NFKC').toLowerCase().replace(/[\\s　、。，．・「」『』（）()\\-ー]/g,'').replace(/ゔ/g,'う゛')}
 function startChallenge(){if(!cGroups.length){alert('出題範囲を選択してください');return}let pool=poems.filter(x=>cGroups.includes(x.group));if(pool.length<3){alert('入力問題を含めるため、3首以上を選択してください');return}cDeck=[];let questionPoems=[],bag=[];for(let i=0;i<20;i++){if(!bag.length)bag=[...pool].sort(()=>Math.random()-.5);if(bag.length>1&&questionPoems.length&&bag[0].n===questionPoems[questionPoems.length-1].n){let j=bag.findIndex(v=>v.n!==bag[0].n);if(j>0)[bag[0],bag[j]]=[bag[j],bag[0]];}questionPoems.push(bag.shift())}let types=[...Array(17).fill('choice'),...Array(3).fill('input')].sort(()=>Math.random()-.5);questionPoems.forEach((poem,i)=>cDeck.push({poem,type:types[i]}));cIndex=0;cCorrect=0;cStreak=0;cMax=0;cMistakes=[];document.getElementById('cselect').classList.add('hidden');document.getElementById('cquiz').classList.remove('hidden');challengeShow()}
-function challengeShow(){if(cIndex>=20){challengeEnd();return}let q=cDeck[cIndex],x=q.poem;document.getElementById('cnum').textContent=`問題 ${cIndex+1} / 20`;document.getElementById('ctype').textContent=q.type==='input'?'✍ 入力問題':'選択問題';document.getElementById('ckami').textContent=x.kami;let opts=document.getElementById('coptions'),ib=document.getElementById('cinputbox');opts.innerHTML='';opts.classList.toggle('hidden',q.type==='input');ib.classList.toggle('hidden',q.type!=='input');document.getElementById('cinput').value='';document.getElementById('cfeedback').textContent='';document.getElementById('cnext').disabled=true;if(q.type==='choice'){let pool=poems.filter(y=>cGroups.includes(y.group)&&y.n!==x.n).sort(()=>Math.random()-.5).slice(0,3);[x,...pool].sort(()=>Math.random()-.5).forEach(y=>{let b=document.createElement('button');b.className='choice';b.textContent=y.shimo;b.onclick=()=>answerChallenge(y.n===x.n,x,b);opts.appendChild(b)})}}
-function answerChallenge(ok,x,btn){if(document.getElementById('cnext').disabled===false)return;if(ok)cCorrect++,cStreak++,cMax=Math.max(cMax,cStreak);else{cStreak=0;cMistakes.push(x)}mark(x.n,ok);document.getElementById('cfeedback').className='notice '+(ok?'ok':'bad');document.getElementById('cfeedback').textContent=ok?'正解です。':'不正解です。正解：'+x.shimo;document.querySelectorAll('#coptions button').forEach(b=>{b.disabled=true;if(b===btn)b.classList.add(ok?'correct':'wrong')});document.getElementById('cnext').disabled=false}
-function submitTyped(){let x=cDeck[cIndex].poem,ans=norm(document.getElementById('cinput').value),correct=norm(x.sread),alt=norm(x.shimo);let ok=ans.length>0&&(ans===correct||ans===alt);if(ok)cCorrect++,cStreak++,cMax=Math.max(cMax,cStreak);else{cStreak=0;cMistakes.push(x)}mark(x.n,ok);document.getElementById('cfeedback').className='notice '+(ok?'ok':'bad');document.getElementById('cfeedback').textContent=ok?'正解です。':'不正解です。正解例：'+x.sread+'（'+x.shimo+'）';document.getElementById('cinput').disabled=true;document.querySelector('#cinputbox button').disabled=true;document.getElementById('cnext').disabled=false}
-function challengeNext(){document.getElementById('cinput').disabled=false;document.querySelector('#cinputbox button').disabled=false;cIndex++;challengeShow()}
+let cPendingAnswer=null,cAnswerChecked=false;
+function challengeShow(){if(cIndex>=20){challengeEnd();return}let q=cDeck[cIndex],x=q.poem;cPendingAnswer=null;cAnswerChecked=false;document.getElementById('cnum').textContent=`問題 ${cIndex+1} / 20`;document.getElementById('ctype').textContent=q.type==='input'?'✍ 入力問題':'選択問題';document.getElementById('ckami').textContent=x.kami;let opts=document.getElementById('coptions'),ib=document.getElementById('cinputbox');opts.innerHTML='';opts.classList.toggle('hidden',q.type==='input');ib.classList.toggle('hidden',q.type!=='input');let input=document.getElementById('cinput');input.value='';input.disabled=false;document.querySelector('#cinputbox button').disabled=false;document.getElementById('cfeedback').textContent='下の句を選択し、「答え合わせ」を押してください。';document.getElementById('cfeedback').className='notice';document.getElementById('ccheck').disabled=true;document.getElementById('cnext').disabled=true;if(q.type==='choice'){let pool=poems.filter(y=>cGroups.includes(y.group)&&y.n!==x.n).sort(()=>Math.random()-.5).slice(0,3);[x,...pool].sort(()=>Math.random()-.5).forEach(y=>{let b=document.createElement('button');b.className='choice';b.textContent=y.shimo;b.onclick=()=>answerChallenge(y,b);opts.appendChild(b)})}speak(x.kami)}
+function answerChallenge(poem,btn){if(cAnswerChecked)return;cPendingAnswer={poem,btn,type:'choice'};document.querySelectorAll('#coptions button').forEach(b=>b.classList.toggle('selected',b===btn));document.getElementById('ccheck').disabled=false;speak(poem.shimo)}
+function submitTyped(){if(cAnswerChecked)return;let value=document.getElementById('cinput').value.trim();if(!value){document.getElementById('cfeedback').textContent='下の句を入力してください。';return}cPendingAnswer={value,type:'input'};document.getElementById('ccheck').disabled=false;speak(value)}
+function checkChallengeAnswer(){if(!cPendingAnswer||cAnswerChecked)return;let x=cDeck[cIndex].poem,ok=false;if(cPendingAnswer.type==='choice')ok=cPendingAnswer.poem.n===x.n;else{let ans=norm(cPendingAnswer.value);ok=ans.length>0&&(ans===norm(x.sread)||ans===norm(x.shimo))}cAnswerChecked=true;if(ok)cCorrect++,cStreak++,cMax=Math.max(cMax,cStreak);else{cStreak=0;cMistakes.push(x)}mark(x.n,ok);document.getElementById('cfeedback').className='notice '+(ok?'ok':'bad');document.getElementById('cfeedback').textContent=ok?'正解です。':'不正解です。正解：'+x.shimo+'（読み：'+x.sread+'）';if(cPendingAnswer.type==='choice'){document.querySelectorAll('#coptions button').forEach(b=>{b.disabled=true;if(b===cPendingAnswer.btn)b.classList.add(ok?'correct':'wrong');else if(b.textContent===x.shimo)b.classList.add('correct')})}else{document.getElementById('cinput').disabled=true;document.querySelector('#cinputbox button').disabled=true}document.getElementById('ccheck').disabled=true;document.getElementById('cnext').disabled=false}
+function challengeNext(){if(!cAnswerChecked)return;cIndex++;challengeShow()}
 function challengeEnd(){document.getElementById('cquiz').classList.add('hidden');document.getElementById('cresult').classList.remove('hidden');let rate=Math.round(cCorrect/20*100);document.getElementById('cscore').textContent=rate+'%';document.getElementById('cdetail').textContent=`${cCorrect} / 20問正解`;document.getElementById('cstreak').textContent=`最多連続正解：${cMax}問`;document.getElementById('cmistakes').innerHTML=cMistakes.length?cMistakes.map(x=>`<div class="notice">第${x.n}首 · ${x.kami} → ${x.shimo}</div>`).join(''):'間違えた歌はありません。';state.challenges.push({date:new Date().toISOString(),correct:cCorrect,total:20,rate});save()}
 let gCpuTimer=null,gLockedCard=null,gRoundToken=0,gCardMap=new Map(),gCpuLevel='normal';
 const cpuDelayMs={beginner:8000,normal:5000,advanced:2000};
@@ -480,8 +515,8 @@ function createKarutaField(deck){
  const box=document.getElementById('gcards');box.innerHTML='';gCardMap.clear();
  [...deck].sort(()=>Math.random()-.5).forEach(poem=>{
   const card=document.createElement('button');card.type='button';card.className='game-card';card.dataset.poem=poem.n;
-  const phrases=String(poem.shimo||'').trim().split(/[\\s　]+/).filter(Boolean);
-  const parts=phrases.length>1?phrases:[String(poem.shimo||'').trim()];
+  const sourceText=String(poem.shimo||'').trim();
+  const parts=sourceText.split(/[\\s　]+/u).filter(Boolean);
   parts.forEach((phrase,index)=>{
    if(index)card.appendChild(document.createElement('br'));
    card.appendChild(document.createTextNode(phrase));
@@ -501,7 +536,7 @@ function fitKarutaGrid(){
  const w=Math.max(120,board.clientWidth-52);
  const h=Math.max(280,Math.min(board.clientHeight-48,window.innerHeight-(window.innerWidth<=760?245:220)));
  let best=null;
- for(let cols=1;cols<=n;cols++){
+ const targetCols=Math.max(1,Math.ceil(Math.sqrt(n)));\n for(let cols=targetCols;cols<=targetCols;cols++){
   const rows=Math.ceil(n/cols);
   const cellW=(w-gap*(cols-1))/cols;
   const cellH=(h-gap*(rows-1))/rows;
@@ -522,7 +557,7 @@ function fitKarutaGrid(){
   const phraseLengths=text.split(/\\s+/).filter(Boolean).map(v=>Array.from(v).length);
   const longest=Math.max(1,...phraseLengths);
   const fitFont=Math.floor((cardH-18)/(longest*1.28));
-  const font=Math.max(9,Math.min(22,fitFont));
+  const font=Math.max(10,Math.min(25,fitFont));
   card.style.width=best.cardW+'px';
   card.style.height=cardH+'px';
   card.style.setProperty('--card-font',font+'px');
