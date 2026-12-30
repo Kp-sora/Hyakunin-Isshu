@@ -3,7 +3,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>百人一首記憶アプリ v1.0.12</title>
+<title>百人一首記憶アプリ v1.0.13</title>
 <style>
 :root{--navy:#172b45;--navy2:#243f60;--gold:#c6a45b;--cream:#fbf8f0;--paper:#fffdf8;--ink:#263447;--muted:#718096;--line:#e8e2d6;--green:#287b60;--red:#b94b4b;--shadow:0 12px 34px #26344712}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f7f4ec,#edf1f5);color:var(--ink);font-family:"Yu Gothic UI","Meiryo",sans-serif;min-height:100vh}
@@ -289,10 +289,35 @@ body{background:#e8e1d1}header{display:none!important}main{max-width:none;width:
  #practice #pstudy .practice-actions{grid-column:1;grid-row:3}
  #game #gplay .game-card{padding:3px 2px}
 }
+
+/* v1.0.13: game UI reserved layout, 20x5 karuta field and card-scaled text */
+.game-active main{width:100%;height:100dvh;max-width:none;margin:0;padding:0;overflow:hidden}
+.game-active #game,.game-active #game>.panel{height:100dvh;min-height:0;max-height:100dvh;overflow:hidden}
+.game-active #game>.panel{display:flex;flex-direction:column}
+.game-active #gplay{flex:1 1 0;min-height:0;overflow:hidden;padding:7px 12px 9px;gap:6px}
+.game-active #gplay>.row.between{flex:0 0 auto;margin:0}
+.game-active #gplay .game-reading{flex:0 0 clamp(62px,9vh,82px);min-height:62px;max-height:82px;margin:0;padding:6px 12px;width:min(100%,760px)}
+.game-active #gplay .game-reading h3{writing-mode:horizontal-tb;min-height:0;max-height:none;font-size:clamp(15px,1.5vw,20px);line-height:1.4;margin:0}
+.game-active #gplay .game-instructions{flex:0 0 auto;margin:0 4px;font-size:12px;line-height:1.35}
+.game-active #gplay .karuta-board{flex:1 1 0;width:100%;height:auto!important;min-height:0!important;max-height:none;padding:7px;border-width:7px;overflow:hidden}
+.game-active #gplay #gcards{display:grid;width:100%;height:100%;min-height:0;padding:0;grid-template-columns:repeat(20,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:3px;align-content:stretch;align-items:center;justify-items:stretch}
+.game-active #gplay .game-card{box-sizing:border-box;width:100%;height:100%;min-width:0;min-height:0;max-width:none;max-height:none;aspect-ratio:auto;padding:2px 1px;font-size:var(--card-font,10px)!important;line-height:1.2;writing-mode:vertical-rl;text-orientation:mixed;white-space:normal;overflow:hidden;letter-spacing:.01em}
+@media(max-width:760px){
+ .game-active #gplay{padding:5px 5px 7px;gap:5px}
+ .game-active #gplay .karuta-board{padding:4px;border-width:5px}
+ .game-active #gplay #gcards{gap:2px}
+ .game-active #gplay .game-card{padding:1px;font-size:var(--card-font,7px)!important}
+}
+@media(max-height:620px){
+ .game-active #gplay{gap:4px;padding-top:4px;padding-bottom:5px}
+ .game-active #gplay .game-reading{flex-basis:56px;min-height:56px;max-height:56px}
+ .game-active #gplay .game-instructions{font-size:11px}
+}
+
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="crest">歌</div><div><h1>百人一首記憶アプリ</h1><small>聞いて、見て、思い出して、身につける。</small></div></div><div class="version">OFFLINE LEARNING · v1.0.12</div></header>
+<header><div class="brand"><div class="crest">歌</div><div><h1>百人一首記憶アプリ</h1><small>聞いて、見て、思い出して、身につける。</small></div></div><div class="version">OFFLINE LEARNING · v1.0.13</div></header>
 <main>
 <section id="home">
 <div class="hero"><div class="eyebrow">HYAKUNIN ISSHU · LEARNING JOURNEY</div><h2>百首の物語を、あなたの記憶に。</h2><p>毎日の少しずつの学習で、百人一首を楽しみながら覚えよう。</p><div class="progressline"><span id="homebar"></span></div><div class="stats"><span id="masterstat">習得 0 / 100首</span><span id="recordstat">チャレンジ記録 0回</span></div></div>
@@ -536,42 +561,36 @@ function createKarutaField(deck){
  requestAnimationFrame(fitKarutaGrid);
 }
 function fitKarutaGrid(){
- const box=document.getElementById('gcards'),board=document.querySelector('.karuta-board');
- if(!box||!board||!document.getElementById('gplay')||document.getElementById('gplay').classList.contains('hidden'))return;
- const cards=[...box.children],n=cards.length;if(!n)return;
- const gap=Math.max(2,Math.min(7,Math.round(window.innerWidth*.004)));
+ const box=document.getElementById('gcards');
+ const board=document.querySelector('.karuta-board');
+ const play=document.getElementById('gplay');
+ if(!box||!board||!play||play.classList.contains('hidden'))return;
+ const cards=[...box.children],n=cards.length;
+ if(!n)return;
+ // 100枚では横20列×縦5行。10枚単位などの場合も盤面内に収める。
+ const cols=Math.min(20,n);
+ const rows=Math.ceil(n/cols);
+ const gap=Math.max(2,Math.min(5,Math.round(window.innerWidth*.003)));
  box.style.gap=gap+'px';
- const style=getComputedStyle(board);
- const innerW=Math.max(100,board.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)-8);
- const innerH=Math.max(160,board.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom)-8);
- let best=null;
- const minCols=Math.max(5,Math.ceil(Math.sqrt(n)*.75));
- const maxCols=Math.min(n,Math.max(minCols,Math.floor(innerW/34)));
- for(let cols=minCols;cols<=maxCols;cols++){
-  const rows=Math.ceil(n/cols);
-  const cellW=(innerW-gap*(cols-1))/cols;
-  const cellH=(innerH-gap*(rows-1))/rows;
-  const cardW=Math.min(cellW,cellH*.70);
-  const cardH=cardW/.70;
-  const area=cardW*cardH;
-  if(!best||area>best.area)best={cols,rows,cardW,cardH,area};
- }
- if(!best)return;
- box.style.width='100%';box.style.height='100%';
- box.style.gridTemplateColumns=`repeat(${best.cols},minmax(0,1fr))`;
- box.style.gridTemplateRows=`repeat(${best.rows},minmax(0,1fr))`;
+ box.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;
+ box.style.gridTemplateRows=`repeat(${rows},minmax(0,1fr))`;
  box.style.gridAutoRows='minmax(0,1fr)';
- box.style.justifyItems='center';box.style.alignItems='center';
- board.style.minHeight='0';
+ box.style.width='100%';
+ box.style.height='100%';
+ box.style.minHeight='0';
+ box.style.alignContent='stretch';
+ box.style.justifyItems='stretch';
+ box.style.alignItems='center';
+ const cellW=(box.clientWidth-gap*(cols-1))/cols;
+ const cellH=(box.clientHeight-gap*(rows-1))/rows;
+ const cardH=Math.min(cellH,130);
+ const fontSize=Math.max(6,Math.min(16,cellW*.28,cardH*.12));
  cards.forEach(card=>{
-  const phrases=(card.textContent||'').split(/[\\s　]+/u).filter(Boolean);
-  const longest=Math.max(1,...phrases.map(v=>Array.from(v).length));
-  const widthFit=best.cardW-8;
-  const heightFit=(best.cardH-18)/(longest*1.28);
-  const font=Math.max(8,Math.min(28,Math.floor(Math.min(widthFit,heightFit))));
-  card.style.width=best.cardW+'px';
-  card.style.height=best.cardH+'px';
-  card.style.setProperty('--card-font',font+'px');
+  card.style.width='100%';
+  card.style.height=cardH+'px';
+  card.style.maxWidth='none';
+  card.style.maxHeight='none';
+  card.style.setProperty('--card-font',fontSize+'px');
  });
 }
 window.addEventListener('resize',()=>{if(document.body.classList.contains('game-active'))requestAnimationFrame(fitKarutaGrid)});
