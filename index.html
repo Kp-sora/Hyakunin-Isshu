@@ -516,7 +516,7 @@ function createKarutaField(deck){
  [...deck].sort(()=>Math.random()-.5).forEach(poem=>{
   const card=document.createElement('button');card.type='button';card.className='game-card';card.dataset.poem=poem.n;
   const sourceText=String(poem.shimo||'').trim();
-  const parts=sourceText.split(/[\\s　]+/u).filter(Boolean);
+  const parts=sourceText.split(/[\s　]+/u).filter(Boolean);
   parts.forEach((phrase,index)=>{
    if(index)card.appendChild(document.createElement('br'));
    card.appendChild(document.createTextNode(phrase));
@@ -536,7 +536,8 @@ function fitKarutaGrid(){
  const w=Math.max(120,board.clientWidth-52);
  const h=Math.max(280,Math.min(board.clientHeight-48,window.innerHeight-(window.innerWidth<=760?245:220)));
  let best=null;
- const targetCols=Math.max(1,Math.ceil(Math.sqrt(n)));\n for(let cols=targetCols;cols<=targetCols;cols++){
+ const targetCols=Math.max(1,Math.ceil(Math.sqrt(n)));
+ for(let cols=targetCols;cols<=targetCols;cols++){
   const rows=Math.ceil(n/cols);
   const cellW=(w-gap*(cols-1))/cols;
   const cellH=(h-gap*(rows-1))/rows;
@@ -554,7 +555,7 @@ function fitKarutaGrid(){
  box.style.alignItems='center';
  cards.forEach(card=>{
   const text=card.textContent||'';
-  const phraseLengths=text.split(/\\s+/).filter(Boolean).map(v=>Array.from(v).length);
+  const phraseLengths=text.split(/\s+/).filter(Boolean).map(v=>Array.from(v).length);
   const longest=Math.max(1,...phraseLengths);
   const fitFont=Math.floor((cardH-18)/(longest*1.28));
   const font=Math.max(10,Math.min(25,fitFont));
