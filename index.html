@@ -3,7 +3,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>百人一首記憶アプリ v1.0.8</title>
+<title>百人一首記憶アプリ v1.0.9</title>
 <style>
 :root{--navy:#172b45;--navy2:#243f60;--gold:#c6a45b;--cream:#fbf8f0;--paper:#fffdf8;--ink:#263447;--muted:#718096;--line:#e8e2d6;--green:#287b60;--red:#b94b4b;--shadow:0 12px 34px #26344712}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f7f4ec,#edf1f5);color:var(--ink);font-family:"Yu Gothic UI","Meiryo",sans-serif;min-height:100vh}
@@ -96,6 +96,44 @@ body{background:#e8e1d1}header{display:none!important}main{max-width:none;width:
  .game-field-wrap.karuta-board,.game-active .game-field-wrap.karuta-board{height:calc(100vh - 220px);min-height:360px;padding:6px;border-width:6px}
 }
 
+
+/* v1.0.9 debug fixes */
+#pstudy>.practice-poem{min-width:0}
+#pstudy>.practice-poem .practice-verses{width:100%;justify-content:center;align-items:stretch}
+#pstudy>.practice-poem .verse-block{min-width:0;flex:1 1 0}
+#pstudy>.practice-poem .practice-actions{grid-column:1/-1}
+.challenge-answer .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.challenge-answer .choice{
+ writing-mode:vertical-rl;
+ text-orientation:upright;
+ min-height:clamp(210px,32vh,300px);
+ height:clamp(210px,32vh,300px);
+ min-width:0;
+ padding:16px 12px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:start;
+ white-space:normal;
+ line-height:1.65;
+ word-break:normal;
+ line-break:strict;
+ overflow-wrap:anywhere;
+ font-size:clamp(16px,1.55vw,21px);
+}
+.game-active #gcards .game-card{
+ writing-mode:vertical-rl!important;
+ text-orientation:upright!important;
+ word-break:normal!important;
+ line-break:strict!important;
+ overflow-wrap:anywhere!important;
+ white-space:normal!important;
+}
+@media(max-width:760px){
+ .challenge-answer .choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .challenge-answer .choice{height:clamp(190px,30vh,250px);min-height:clamp(190px,30vh,250px);font-size:16px;padding:12px 8px}
+}
+
 </style><style id="v107-practice-cards">
 /* v1.0.8: two-column study, upper verse on the right, lower verse on the left */
 #pstudy .practice-learning-layout{display:grid!important;grid-template-columns:minmax(0,43%) minmax(0,57%)!important;gap:clamp(12px,1.7vw,28px)!important;align-items:stretch!important}
@@ -163,7 +201,7 @@ body{background:#e8e1d1}header{display:none!important}main{max-width:none;width:
 <section class="hidden" id="practice">
 <div class="panel"><div class="row between"><div><h2>練習</h2><p class="sub">歌の音・文字・情景を結びつけて覚えます。</p></div><button class="secondary" onclick="show('home')">ホーム</button></div>
 <div id="pselect"><h3>学習する範囲を選択</h3><p class="muted">10首ずつのグループを選ぶと、そのまま練習が始まります。</p><div class="range-heading"><span>学習するグループ</span><span class="range-total" id="p-range-count">0首選択中</span></div><div class="groups" id="pgroups"></div></div>
-<div class="hidden" id="pstudy"><div class="row between"><span class="pill" id="pcount"></span><span class="muted" id="ppos"></span></div><div class="practice-learning-layout"><div class="scene-column"><div class="practice-meaning" id="pmeaning"></div><div aria-label="歌の情景画像" class="scene scene-art" id="pscene"><img alt="この歌からイメージした情景" id="psceneimg"/><span class="scene-caption" id="pcaption">歌の情景</span></div></div><div class="poem practice-poem"><div class="number" id="pnum"></div><div class="practice-verses"><div class="verse-block"><div class="verse-label">上の句</div><h3 id="pkami"></h3><div class="reading" id="pkread"></div></div><div class="verse-block"><div class="verse-label">下の句</div><h3 id="pshimo"></h3><div class="reading" id="psread"></div></div></div><div class="author" id="pauthor"></div></div></div><div class="row practice-actions"><button onclick="speakCurrent()">音声を聞く</button><button class="secondary" onclick="toggleAnswer()">下の句を隠す／表示</button><button class="secondary" disabled="" id="prev-poem" onclick="prevPractice()">前の歌</button><button class="secondary" id="next-poem" onclick="nextPractice()">次の歌へ</button></div><div class="notice">音声の聞こえ方は端末の日本語音声によって異なります。</div></div>
+<div class="hidden" id="pstudy"><div class="row between"><span class="pill" id="pcount"></span><span class="muted" id="ppos"></span></div><div class="practice-learning-layout"><div class="scene-column"><div class="practice-meaning" id="pmeaning"></div><div aria-label="歌の情景画像" class="scene scene-art" id="pscene"><img alt="この歌からイメージした情景" id="psceneimg"/><span class="scene-caption" id="pcaption">歌の情景</span></div></div><div class="poem practice-poem"><div class="number" id="pnum"></div><div class="practice-verses"><div class="verse-block"><div class="verse-label">上の句</div><h3 id="pkami"></h3><div class="reading" id="pkread"></div></div><div class="verse-block"><div class="verse-label">下の句</div><h3 id="pshimo"></h3><div class="reading" id="psread"></div></div></div><div class="author" id="pauthor"></div></div></div><div class="row practice-actions"><button onclick="speakCurrent()">音声を聞く</button><button class="secondary" onclick="toggleAnswer()">下の句を隠す／表示</button><button class="secondary" disabled="" id="prev-poem" onclick="prevPractice()">前の歌</button><button class="secondary" id="next-poem" onclick="nextPractice()">次の歌へ</button></div></div>
 <div class="hidden" id="pquiz"><h3>練習クイズ</h3><p class="muted">上の句に合う下の句を選んでください。今回の範囲から出題します。</p><div class="poem"><div class="number" id="pqnum"></div><h3 id="pqkami"></h3></div><div class="choices" id="pqchoices"></div><div id="pqfeedback"></div><div class="toolbar"><button disabled="" id="pqnext" onclick="practiceQuizNext()">次の問題</button></div></div>
 <div class="hidden" id="presult"><h2>練習完了</h2><div class="result" id="pres"></div><p id="presdetail"></p><button onclick="show('home')">ホームに戻る</button></div>
 </div>
@@ -410,7 +448,9 @@ function fitKarutaGrid(){
  const cardH=best.cardW/.70;
  box.style.setProperty('--card-width',best.cardW+'px');
  box.style.setProperty('--card-height',cardH+'px');
- box.style.setProperty('--card-font',Math.max(6,Math.min(12,best.cardW*.12))+'px');
+ const longestCardText=Math.max(1,...cards.map(card=>Array.from(card.textContent||'').length));
+ const fitFont=Math.floor((cardH-8)/Math.min(longestCardText,12)*.92);
+ box.style.setProperty('--card-font',Math.max(7,Math.min(16,fitFont))+'px');
 }
 window.addEventListener('resize',()=>{if(document.body.classList.contains('game-active'))requestAnimationFrame(fitKarutaGrid)});
 function selectKarutaCard(card){if(!gCurrent||card.classList.contains('taken'))return;if(card.dataset.poem===String(gCurrent.n)){takeGameCard(card,'you')}else{setGameFeedback('違う札です。読み上げを確認してください。',false);card.classList.add('wrong');setTimeout(()=>card.classList.remove('wrong'),500)}}
