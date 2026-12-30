@@ -3,7 +3,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>百人一首記憶アプリ v1.0.9</title>
+<title>百人一首記憶アプリ v1.0.10</title>
 <style>
 :root{--navy:#172b45;--navy2:#243f60;--gold:#c6a45b;--cream:#fbf8f0;--paper:#fffdf8;--ink:#263447;--muted:#718096;--line:#e8e2d6;--green:#287b60;--red:#b94b4b;--shadow:0 12px 34px #26344712}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f7f4ec,#edf1f5);color:var(--ink);font-family:"Yu Gothic UI","Meiryo",sans-serif;min-height:100vh}
@@ -183,6 +183,71 @@ body{background:#e8e1d1}header{display:none!important}main{max-width:none;width:
 @media(max-width:760px){#pstudy .practice-learning-layout{grid-template-columns:minmax(0,1fr)!important}#pstudy .scene-column{grid-template-columns:minmax(0,1fr)!important}#pstudy .scene-art{height:clamp(120px,24vh,210px)!important}#pstudy .verse-block h3{font-size:clamp(18px,4vw,25px)!important;max-height:none!important}#poem-detail .detail-layout{grid-template-columns:minmax(0,1fr)}#poem-detail .detail-meaning{max-height:none}#poem-detail .detail-scene{height:clamp(150px,25vh,230px)}#poem-detail .detail-verses{grid-template-columns:1fr 1fr}}
 @media(max-width:420px){#poem-detail .detail-verses{grid-template-columns:1fr}}
 @media(max-height:700px) and (min-width:761px){#pstudy .practice-meaning{max-height:100px!important}#pstudy .scene-art{height:26vh!important}#pstudy .verse-block h3{max-height:36vh!important;font-size:clamp(17px,2.1vh,24px)!important}}
+
+/* v1.0.10: practice split layout and larger, phrase-broken karuta cards */
+#practice #pstudy .practice-learning-layout{
+ display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+ gap:clamp(18px,3vw,42px);align-items:stretch;margin-top:14px;
+}
+#practice #pstudy .scene-column{
+ grid-column:1;grid-row:1;display:flex;flex-direction:column;gap:14px;min-width:0;
+}
+#practice #pstudy .practice-meaning{
+ order:0;grid-column:auto;grid-row:auto;margin:0;padding:18px 22px;
+ background:#ebe4d5;border-left:4px solid #ad925e;border-radius:4px;
+ line-height:1.9;font-size:clamp(14px,1.1vw,16px);text-align:left;
+}
+#practice #pstudy .scene-art{
+ order:1;grid-column:auto;grid-row:auto;width:100%;height:clamp(280px,42vh,520px);
+ min-height:240px;margin:0;flex:1 1 auto;
+}
+#practice #pstudy .practice-poem{
+ grid-column:2;grid-row:1;display:flex;flex-direction:column;justify-content:flex-start;
+ min-width:0;margin:0;padding:14px 18px;background:transparent;border:0;box-shadow:none;
+}
+#practice #pstudy .practice-poem .number{margin-bottom:12px;text-align:center}
+#practice #pstudy .practice-verses{
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;
+ gap:14px;align-content:start;min-width:0;
+}
+#practice #pstudy .verse-block{
+ min-height:0;width:100%;padding:12px 14px 10px;border:1px solid #d9cfbb;
+ background:#fffdf8;border-radius:8px;box-shadow:0 4px 14px #55472b0d;
+}
+#practice #pstudy .verse-block h3{
+ writing-mode:vertical-rl;text-orientation:mixed;
+ height:clamp(170px,22vh,230px);min-height:0;max-height:none;
+ margin:8px auto;font-size:clamp(20px,2vw,27px);line-height:1.9;
+ letter-spacing:.1em;white-space:normal;
+}
+#practice #pstudy .reading{max-height:150px;margin:0 auto}
+#practice #pstudy .practice-poem .author{margin-top:12px;text-align:center}
+#practice #pstudy .practice-actions{grid-column:1/-1;grid-row:2}
+#game #gplay .karuta-board{overflow:visible}
+#game #gplay .game-field{
+ display:grid;align-content:center;justify-items:center;align-items:center;
+ grid-auto-flow:row;min-height:0;padding:4px;
+}
+#game #gplay .game-card{
+ width:100%;height:100%;max-width:none;max-height:none;min-height:0;
+ aspect-ratio:.70;padding:6px 4px;display:flex;align-items:center;justify-content:center;
+ writing-mode:vertical-rl;text-orientation:mixed;white-space:normal;
+ overflow:hidden;font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;
+ font-size:var(--card-font,12px);font-weight:650;line-height:1.28;
+ letter-spacing:.02em;text-align:center;word-break:normal;overflow-wrap:normal;
+}
+#game #gplay .game-card br{display:block;content:""}
+#game #gplay .game-card:hover,#game #gplay .game-card.expanded{transform:scale(1.45);z-index:20}
+#game #gplay .game-card.locked{transform:scale(1.5);z-index:21}
+@media(max-width:760px){
+ #practice #pstudy .practice-learning-layout{grid-template-columns:minmax(0,1fr);gap:16px}
+ #practice #pstudy .scene-column{grid-column:1;grid-row:1}
+ #practice #pstudy .practice-poem{grid-column:1;grid-row:2;padding:8px 0}
+ #practice #pstudy .scene-art{height:clamp(220px,38vh,360px);min-height:210px}
+ #practice #pstudy .verse-block h3{height:clamp(155px,24vh,205px);font-size:clamp(19px,4vw,24px)}
+ #practice #pstudy .practice-actions{grid-column:1;grid-row:3}
+ #game #gplay .game-card{padding:3px 2px}
+}
 </style>
 </head>
 <body>
@@ -221,7 +286,7 @@ body{background:#e8e1d1}header{display:none!important}main{max-width:none;width:
 <div id="data-play"><div class="row"><div class="pill" id="dprogress">習得 0 / 100</div><div class="pill" id="dchallenge">チャレンジ 0回</div></div><div class="data-stats" id="dplaystats"></div><h3>チャレンジ履歴</h3><div class="list" id="dchallengehistory"></div><h3>ゲーム履歴</h3><div class="list" id="dgameshistory"></div><div class="toolbar"><button class="secondary" onclick="exportData()">学習データをバックアップ</button><label class="btn" style="display:inline-block">バックアップを復元<input accept="application/json" onchange="importData(event)" style="display:none" type="file"/></label></div></div>
 <div class="hidden" id="data-poems"><div class="toolbar" id="dfilters"><input id="dsearch" oninput="renderList()" placeholder="歌人・上の句・下の句で検索" style="flex:1;min-width:220px"/><select id="dgroup" onchange="renderList()" style="width:auto"><option value="all">全グループ</option></select><select id="dstatus" onchange="renderList()" style="width:auto"><option value="all">全ての状態</option><option value="未学習">未学習</option><option value="学習中">学習中</option><option value="習得">習得</option><option value="定着">定着</option></select></div><div class="list" id="dlist"></div><div class="poem-detail hidden" id="poem-detail"></div></div>
 </div></section>
-<div class="footer">百人一首記憶アプリ v1.0.8 · オフライン対応 · 学習データはこのブラウザー内に保存されます</div>
+<div class="footer">百人一首記憶アプリ v1.0.10 · オフライン対応 · 学習データはこのブラウザー内に保存されます</div>
 </main>
 <script>
 const raw = `1|天智天皇|秋の田の かりほの庵の 苫をあらみ|わが衣手は 露にぬれつつ|あきのたのかりほのいほのとまをあらみ|わがころもではつゆにぬれつつ
@@ -414,8 +479,15 @@ function startGame(){
 function createKarutaField(deck){
  const box=document.getElementById('gcards');box.innerHTML='';gCardMap.clear();
  [...deck].sort(()=>Math.random()-.5).forEach(poem=>{
-  const card=document.createElement('button');card.type='button';card.className='game-card';card.dataset.poem=poem.n;card.textContent=poem.shimo;card.setAttribute('aria-label',`第${poem.n}首 ${poem.shimo}`);
-      card.addEventListener('click',()=>selectKarutaCard(card));
+  const card=document.createElement('button');card.type='button';card.className='game-card';card.dataset.poem=poem.n;
+  const phrases=String(poem.shimo||'').trim().split(/[\\s　]+/).filter(Boolean);
+  const parts=phrases.length>1?phrases:[String(poem.shimo||'').trim()];
+  parts.forEach((phrase,index)=>{
+   if(index)card.appendChild(document.createElement('br'));
+   card.appendChild(document.createTextNode(phrase));
+  });
+  card.setAttribute('aria-label',`第${poem.n}首 ${poem.shimo}`);
+  card.addEventListener('click',()=>selectKarutaCard(card));
   box.appendChild(card);gCardMap.set(poem.n,card);
  });
  requestAnimationFrame(fitKarutaGrid);
@@ -424,34 +496,36 @@ function fitKarutaGrid(){
  const box=document.getElementById('gcards'),board=document.querySelector('.karuta-board');
  if(!box||!board||!document.getElementById('gplay')||document.getElementById('gplay').classList.contains('hidden'))return;
  const cards=[...box.children],n=cards.length;if(!n)return;
- const gap=Math.max(2,Math.min(8,Math.round(window.innerWidth*.004)));
+ const gap=Math.max(3,Math.min(9,Math.round(window.innerWidth*.005)));
  box.style.gap=gap+'px';
- const w=Math.max(100,board.clientWidth-32),baseH=Math.max(300,window.innerHeight-(window.innerWidth<=760?235:205));
+ const w=Math.max(120,board.clientWidth-52);
+ const h=Math.max(280,Math.min(board.clientHeight-48,window.innerHeight-(window.innerWidth<=760?245:220)));
  let best=null;
  for(let cols=1;cols<=n;cols++){
-  const rows=Math.ceil(n/cols),cellW=(w-gap*(cols-1))/cols,cellH=(baseH-gap*(rows-1))/rows;
+  const rows=Math.ceil(n/cols);
+  const cellW=(w-gap*(cols-1))/cols;
+  const cellH=(h-gap*(rows-1))/rows;
   const cardW=Math.min(cellW,cellH*.70);
-  if(!best||cardW>best.cardW)best={cols,rows,cardW,cellW,cellH};
+  const area=cardW*(cardW/.70);
+  if(!best||area>best.area)best={cols,rows,cardW,cellH,area};
  }
- const minCardW=window.innerWidth<=600?38:48;
- if(best.cardW<minCardW){
-  const cols=Math.max(1,Math.min(n,Math.floor((w+gap)/(minCardW+gap))));
-  const rows=Math.ceil(n/cols),cardW=Math.min(minCardW,(w-gap*(cols-1))/cols),cardH=cardW/.70;
-  const needed=rows*cardH+gap*(rows-1)+36;
-  board.style.minHeight=Math.max(baseH,needed)+'px';
-  best={cols,rows,cardW,cellH:cardH};
- }else{
-  board.style.minHeight=baseH+'px';
- }
+ const rows=best.rows,cardH=best.cardW/.70;
+ const needed=rows*cardH+gap*(rows-1)+48;
+ board.style.minHeight=Math.max(h,needed)+'px';
  box.style.gridTemplateColumns=`repeat(${best.cols},minmax(0,1fr))`;
  box.style.gridTemplateRows=`repeat(${best.rows},minmax(0,1fr))`;
- const cardH=best.cardW/.70;
- box.style.setProperty('--card-width',best.cardW+'px');
- box.style.setProperty('--card-height',cardH+'px');
+ box.style.gridAutoRows='auto';
+ box.style.justifyItems='center';
+ box.style.alignItems='center';
  cards.forEach(card=>{
-  const charCount=Math.max(1,Array.from(card.textContent||'').length);
-  const fitFont=Math.floor((cardH-8)/Math.min(charCount,12)*.92);
-  card.style.setProperty('--card-font',Math.max(7,Math.min(16,fitFont))+'px');
+  const text=card.textContent||'';
+  const phraseLengths=text.split(/\\s+/).filter(Boolean).map(v=>Array.from(v).length);
+  const longest=Math.max(1,...phraseLengths);
+  const fitFont=Math.floor((cardH-18)/(longest*1.28));
+  const font=Math.max(9,Math.min(22,fitFont));
+  card.style.width=best.cardW+'px';
+  card.style.height=cardH+'px';
+  card.style.setProperty('--card-font',font+'px');
  });
 }
 window.addEventListener('resize',()=>{if(document.body.classList.contains('game-active'))requestAnimationFrame(fitKarutaGrid)});
