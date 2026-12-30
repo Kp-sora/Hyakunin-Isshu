@@ -3,7 +3,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>百人一首記憶アプリ v1.0.14</title>
+<title>百人一首記憶アプリ v1.0.15</title>
 <style>
 :root{--navy:#172b45;--navy2:#243f60;--gold:#c6a45b;--cream:#fbf8f0;--paper:#fffdf8;--ink:#263447;--muted:#718096;--line:#e8e2d6;--green:#287b60;--red:#b94b4b;--shadow:0 12px 34px #26344712}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f7f4ec,#edf1f5);color:var(--ink);font-family:"Yu Gothic UI","Meiryo",sans-serif;min-height:100vh}
@@ -168,7 +168,7 @@ body{background:#e8e1d1}header{display:none!important}main{max-width:none;width:
  .game-active .game-card{font-size:clamp(8px,1.5vw,12px)}
 }
 
-/* v1.0.14: authoritative practice layout; equalized karuta card spacing */
+/* v1.0.15: authoritative practice layout; equalized karuta card spacing */
 #practice #pstudy .practice-learning-layout{
  display:grid!important;
  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;
@@ -266,130 +266,29 @@ body{background:#e8e1d1}header{display:none!important}main{max-width:none;width:
  #practice #pstudy .verse-block h3{height:30vh!important;font-size:clamp(17px,2vh,23px)!important}
 }
 
-</style><style id="v107-practice-cards">
-/* v1.0.8: two-column study, upper verse on the right, lower verse on the left */
-#pstudy .practice-learning-layout{display:grid!important;grid-template-columns:minmax(0,43%) minmax(0,57%)!important;gap:clamp(12px,1.7vw,28px)!important;align-items:stretch!important}
-#pstudy .scene-column{grid-column:1!important;grid-row:1!important;display:flex!important;flex-direction:column!important;gap:12px;min-width:0}
-#pstudy .practice-meaning{order:0!important;max-height:clamp(110px,22vh,200px);overflow:auto;line-height:1.8;font-size:clamp(15px,1.15vw,19px);padding:clamp(10px,1vw,18px)}
-#pstudy .scene-art{order:1!important;width:100%!important;max-width:none!important;height:clamp(180px,37vh,390px)!important;min-width:0}
-#pstudy .scene-art img{object-fit:contain!important}
-#pstudy .practice-poem{grid-column:2!important;grid-row:1!important;min-width:0;display:flex;flex-direction:column;padding:clamp(10px,1.4vw,22px)}
-#pstudy .practice-verses{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.2vw,18px)!important;direction:rtl;align-items:stretch;flex:1;min-height:0}
-#pstudy .verse-block{direction:ltr;min-width:0;min-height:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:clamp(7px,1vw,14px)!important}
-#pstudy .verse-block h3{writing-mode:vertical-rl!important;text-orientation:mixed;white-space:normal;line-height:1.45!important;letter-spacing:.06em!important;font-family:'Yu Mincho','Hiragino Mincho ProN','Noto Serif JP',serif!important;font-size:clamp(21px,2.15vw,33px)!important;max-height:clamp(190px,38vh,410px);margin:8px auto!important}
-#pstudy .verse-block .reading{font-size:clamp(11px,.85vw,14px);line-height:1.5;max-width:100%;overflow-wrap:anywhere}
-#pstudy .author{font-size:clamp(15px,1.2vw,20px);margin-top:8px!important;text-align:center}
-#pstudy .practice-actions{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1vw,14px);margin-top:12px}
-#pstudy .practice-actions button{min-width:0;min-height:42px;padding:8px 5px;font-size:clamp(12px,1vw,16px)}
-#pstudy>.notice{font-size:12px;padding:5px 10px;margin-top:7px;opacity:.8}
-#pselect .groups{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-#pselect .group{min-height:75px}
-#pstudy #prev-poem:disabled,#pstudy #next-poem:disabled{opacity:.4;cursor:not-allowed}
-.game-card{transform:none!important;transition:opacity .18s ease!important}
-.game-card.expanded{transform:none!important;z-index:auto!important}
-.game-card:hover{transform:none!important}
-#card-preview{position:absolute!important;top:10px!important;right:10px!important;left:auto!important;bottom:auto!important;z-index:30;pointer-events:none;writing-mode:vertical-rl;font-family:'Yu Mincho',serif;font-size:23px;line-height:1.45;letter-spacing:0;background:#fff9e9;border:2px solid #a78255;border-radius:8px;padding:10px;box-shadow:0 4px 18px #33221155;max-height:min(50vh,290px)}
-#card-preview[hidden]{display:none!important}
-#gcards .game-card{letter-spacing:-.055em!important;line-height:1.15!important;padding:1px!important;word-spacing:-.12em!important;text-orientation:mixed;min-width:0}
-@media(max-width:760px){#pstudy .practice-learning-layout{grid-template-columns:minmax(0,1fr)!important}#pstudy .scene-column{grid-column:1!important;grid-row:1!important;display:grid!important;grid-template-columns:1fr 1fr;align-items:center;gap:7px}#pstudy .practice-meaning{max-height:135px;font-size:14px}#pstudy .scene-art{height:clamp(95px,18vh,160px)!important}#pstudy .practice-poem{grid-column:1!important;grid-row:2!important}#pstudy .verse-block h3{font-size:clamp(18px,4vw,26px)!important;max-height:30vh}#pstudy .practice-actions{grid-template-columns:repeat(2,minmax(0,1fr))}#pselect .groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-height:650px) and (min-width:761px){#pstudy .practice-meaning{max-height:105px}#pstudy .scene-art{height:30vh!important}#pstudy .verse-block h3{max-height:30vh;font-size:clamp(19px,2.8vh,28px)!important}}
-</style><style id="v108-layout-fixes">
-/* v1.0.8 layout and overflow corrections */
-#pstudy .practice-learning-layout{grid-template-columns:minmax(250px,40%) minmax(0,60%)!important;gap:clamp(10px,1.2vw,20px)!important}
-#pstudy .practice-meaning{max-height:clamp(88px,17vh,150px)!important;overflow:auto!important}
-#pstudy .scene-art{height:clamp(150px,31vh,320px)!important}
-#pstudy .practice-poem,#pstudy .verse-block{min-width:0!important;max-width:100%!important}
-#pstudy .verse-block h3{white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;line-height:1.55!important;max-height:43vh!important;font-size:clamp(18px,2.15vw,29px)!important}
-#pstudy .practice-actions{gap:8px!important}
-.challenge-answer .choices{gap:7px!important}.challenge-answer .choice{min-height:56px!important;padding:9px 13px!important;line-height:1.5!important}
-.challenge-prompt{padding:14px!important}.challenge-prompt h3{min-height:230px!important;max-height:44vh!important;line-height:1.7!important}
-#card-preview{display:none!important}
-#gcards .game-card{writing-mode:vertical-rl!important;text-orientation:mixed!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;letter-spacing:.02em!important;word-spacing:normal!important;line-height:1.35!important;padding:4px 2px!important;min-width:0!important;min-height:0!important;overflow:visible!important;font-size:var(--card-font,10px)!important}
-.game-card:hover,.game-card.expanded{transform:none!important}
+
+/* v1.0.15: consolidated challenge and poem-detail layout */
+.challenge-answer .choices{gap:7px!important}
+.challenge-answer .choice{min-height:56px!important;padding:9px 13px!important;line-height:1.5!important}
+.challenge-prompt{padding:14px!important}
+.challenge-prompt h3{min-height:230px!important;max-height:44vh!important;line-height:1.7!important}
 #poem-detail .detail-layout{display:grid;grid-template-columns:minmax(220px,40%) minmax(0,60%);gap:clamp(12px,2vw,24px);align-items:stretch;margin:16px 0}
 #poem-detail .detail-scene-column{display:flex;flex-direction:column;gap:10px;min-width:0}
 #poem-detail .detail-meaning{order:0;line-height:1.75;padding:12px;max-height:23vh;overflow:auto}
 #poem-detail .detail-scene{order:1;width:100%;height:clamp(170px,32vh,330px);object-fit:contain}
 #poem-detail .detail-verses{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:0}
-#poem-detail .detail-verse{min-width:0;overflow-wrap:anywhere}#poem-detail .detail-verse p{white-space:normal;overflow-wrap:anywhere;line-height:1.65}
-@media(max-width:760px){#pstudy .practice-learning-layout{grid-template-columns:minmax(0,1fr)!important}#pstudy .scene-column{grid-template-columns:minmax(0,1fr)!important}#pstudy .scene-art{height:clamp(120px,24vh,210px)!important}#pstudy .verse-block h3{font-size:clamp(18px,4vw,25px)!important;max-height:none!important}#poem-detail .detail-layout{grid-template-columns:minmax(0,1fr)}#poem-detail .detail-meaning{max-height:none}#poem-detail .detail-scene{height:clamp(150px,25vh,230px)}#poem-detail .detail-verses{grid-template-columns:1fr 1fr}}
-@media(max-width:420px){#poem-detail .detail-verses{grid-template-columns:1fr}}
-@media(max-height:700px) and (min-width:761px){#pstudy .practice-meaning{max-height:100px!important}#pstudy .scene-art{height:26vh!important}#pstudy .verse-block h3{max-height:36vh!important;font-size:clamp(17px,2.1vh,24px)!important}}
-
-/* v1.0.10: practice split layout and larger, phrase-broken karuta cards */
-#practice #pstudy .practice-learning-layout{
- display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
- gap:clamp(18px,3vw,42px);align-items:stretch;margin-top:14px;
-}
-#practice #pstudy .scene-column{
- grid-column:1;grid-row:1;display:flex;flex-direction:column;gap:14px;min-width:0;
-}
-#practice #pstudy .practice-meaning{
- order:0;grid-column:auto;grid-row:auto;margin:0;padding:18px 22px;
- background:#ebe4d5;border-left:4px solid #ad925e;border-radius:4px;
- line-height:1.9;font-size:clamp(14px,1.1vw,16px);text-align:left;
-}
-#practice #pstudy .scene-art{
- order:1;grid-column:auto;grid-row:auto;width:100%;height:clamp(280px,42vh,520px);
- min-height:240px;margin:0;flex:1 1 auto;
-}
-#practice #pstudy .practice-poem{
- grid-column:2;grid-row:1;display:flex;flex-direction:column;justify-content:flex-start;
- min-width:0;margin:0;padding:14px 18px;background:transparent;border:0;box-shadow:none;
-}
-#practice #pstudy .practice-poem .number{margin-bottom:12px;text-align:center}
-#practice #pstudy .practice-verses{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);
- gap:clamp(8px,1vw,14px);align-content:stretch;align-items:stretch;min-width:0;width:100%;
-}
-#practice #pstudy .verse-block{
- min-width:0;min-height:0;width:100%;height:100%;padding:12px 8px 10px;border:1px solid #d9cfbb;
- background:#fffdf8;border-radius:8px;box-shadow:0 4px 14px #55472b0d;
- display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);
- justify-items:center;align-items:center;gap:4px;
-}
-#practice #pstudy .verse-label{grid-column:1/-1;grid-row:1}
-#practice #pstudy .verse-block h3{
- grid-column:1;grid-row:2;writing-mode:vertical-rl;text-orientation:mixed;
- height:clamp(190px,38vh,390px);min-height:0;max-height:100%;
- margin:4px auto;font-size:clamp(19px,1.8vw,26px);line-height:1.65;
- letter-spacing:.08em;white-space:normal;
-}
-#practice #pstudy .verse-block .reading{
- grid-column:2;grid-row:2;writing-mode:vertical-rl;align-self:center;
- max-height:100%;margin:0 2px;font-size:clamp(10px,.85vw,13px);line-height:1.55;
-}
-#practice #pstudy .practice-poem .author{margin-top:10px;text-align:center}
-#game #gplay .karuta-board{overflow:visible}
-#game #gplay .game-field{
- display:grid;align-content:center;justify-items:center;align-items:center;
- grid-auto-flow:row;min-height:0;padding:4px;
-}
-#game #gplay .game-card{
- width:100%;height:100%;max-width:none;max-height:none;min-height:0;
- aspect-ratio:.70;padding:6px 4px;display:flex;align-items:center;justify-content:center;
- writing-mode:vertical-rl;text-orientation:mixed;white-space:normal;
- overflow:hidden;font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;
- font-size:var(--card-font,12px);font-weight:650;line-height:1.28;
- letter-spacing:.02em;text-align:center;word-break:normal;overflow-wrap:normal;
-}
-#game #gplay .game-card br{display:block;content:""}
-#game #gplay .game-card:hover,#game #gplay .game-card.expanded{transform:scale(1.45);z-index:20}
-#game #gplay .game-card.locked{transform:scale(1.5);z-index:21}
+#poem-detail .detail-verse{min-width:0;overflow-wrap:anywhere}
+#poem-detail .detail-verse p{white-space:normal;overflow-wrap:anywhere;line-height:1.65}
 @media(max-width:760px){
- #practice #pstudy .practice-learning-layout{grid-template-columns:minmax(0,1fr);gap:16px}
- #practice #pstudy .scene-column{grid-column:1;grid-row:1}
- #practice #pstudy .practice-poem{grid-column:1;grid-row:2;padding:8px 0}
- #practice #pstudy .scene-art{height:clamp(220px,38vh,360px);min-height:210px}
- #practice #pstudy .practice-verses{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
- #practice #pstudy .verse-block{padding:8px 4px}
- #practice #pstudy .verse-block h3{height:clamp(155px,24vh,205px);font-size:clamp(16px,3.5vw,21px)}
- #practice #pstudy .verse-block .reading{font-size:10px}
- #practice #pstudy .practice-actions{grid-column:1;grid-row:3}
- #game #gplay .game-card{padding:3px 2px}
+ #poem-detail .detail-layout{grid-template-columns:minmax(0,1fr)}
+ #poem-detail .detail-meaning{max-height:none}
+ #poem-detail .detail-scene{height:clamp(150px,25vh,230px)}
+ #poem-detail .detail-verses{grid-template-columns:1fr 1fr}
 }
+@media(max-width:420px){#poem-detail .detail-verses{grid-template-columns:1fr}}
+@media(max-height:700px) and (min-width:761px){#poem-detail .detail-meaning{max-height:100px!important}}
 
-/* v1.0.14: game UI reserved layout, 20x5 karuta field and card-scaled text */
+/* v1.0.15: game UI reserved layout, 20x5 karuta field and card-scaled text */
 .game-active main{width:100%;height:100dvh;max-width:none;margin:0;padding:0;overflow:hidden}
 .game-active #game,.game-active #game>.panel{height:100dvh;min-height:0;max-height:100dvh;overflow:hidden}
 .game-active #game>.panel{display:flex;flex-direction:column}
@@ -416,7 +315,7 @@ body{background:#e8e1d1}header{display:none!important}main{max-width:none;width:
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="crest">歌</div><div><h1>百人一首記憶アプリ</h1><small>聞いて、見て、思い出して、身につける。</small></div></div><div class="version">OFFLINE LEARNING · v1.0.14</div></header>
+<header><div class="brand"><div class="crest">歌</div><div><h1>百人一首記憶アプリ</h1><small>聞いて、見て、思い出して、身につける。</small></div></div><div class="version">OFFLINE LEARNING · v1.0.15</div></header>
 <main>
 <section id="home">
 <div class="hero"><div class="eyebrow">HYAKUNIN ISSHU · LEARNING JOURNEY</div><h2>百首の物語を、あなたの記憶に。</h2><p>毎日の少しずつの学習で、百人一首を楽しみながら覚えよう。</p><div class="progressline"><span id="homebar"></span></div><div class="stats"><span id="masterstat">習得 0 / 100首</span><span id="recordstat">チャレンジ記録 0回</span></div></div>
@@ -451,7 +350,7 @@ body{background:#e8e1d1}header{display:none!important}main{max-width:none;width:
 <div id="data-play"><div class="row"><div class="pill" id="dprogress">習得 0 / 100</div><div class="pill" id="dchallenge">チャレンジ 0回</div></div><div class="data-stats" id="dplaystats"></div><h3>チャレンジ履歴</h3><div class="list" id="dchallengehistory"></div><h3>ゲーム履歴</h3><div class="list" id="dgameshistory"></div><div class="toolbar"><button class="secondary" onclick="exportData()">学習データをバックアップ</button><label class="btn" style="display:inline-block">バックアップを復元<input accept="application/json" onchange="importData(event)" style="display:none" type="file"/></label></div></div>
 <div class="hidden" id="data-poems"><div class="toolbar" id="dfilters"><input id="dsearch" oninput="renderList()" placeholder="歌人・上の句・下の句で検索" style="flex:1;min-width:220px"/><select id="dgroup" onchange="renderList()" style="width:auto"><option value="all">全グループ</option></select><select id="dstatus" onchange="renderList()" style="width:auto"><option value="all">全ての状態</option><option value="未学習">未学習</option><option value="学習中">学習中</option><option value="習得">習得</option><option value="定着">定着</option></select></div><div class="list" id="dlist"></div><div class="poem-detail hidden" id="poem-detail"></div></div>
 </div></section>
-<div class="footer">百人一首記憶アプリ v1.0.14 · オフライン対応 · 学習データはこのブラウザー内に保存されます</div>
+<div class="footer">百人一首記憶アプリ v1.0.15 · オフライン対応 · 学習データはこのブラウザー内に保存されます</div>
 </main>
 <script>
 const raw = `1|天智天皇|秋の田の かりほの庵の 苫をあらみ|わが衣手は 露にぬれつつ|あきのたのかりほのいほのとまをあらみ|わがころもではつゆにぬれつつ
