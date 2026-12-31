@@ -3997,6 +3997,117 @@
     }
   }
   </style>
+
+<style id="practice-adjustable-layout-controls">
+  /*
+    練習画面のサイズ調整用設定
+    下の数値を変更すると、練習画面のレイアウトを調整できます。
+  */
+  #practice #pstudy
+  {
+    /* 上の句・下の句カード1枚の最大横幅 */
+    --practice-verse-width: 136px;
+
+    /* 上の句と下の句の間隔 */
+    --practice-verse-gap: 14px;
+
+    /* 画像表示枠の横幅。px または % で指定 */
+    --practice-image-width: 100%;
+
+    /* 画像表示枠の高さ */
+    --practice-image-height: 280px;
+
+    /* 左側（意味・画像）の横幅比率 */
+    --practice-image-column: 1.08fr;
+
+    /* 右側（上の句・下の句）の横幅比率 */
+    --practice-verse-column: .92fr;
+  }
+
+  /* 左側の画像・意味と右側の句の領域比率 */
+  #practice #pstudy > .practice-learning-layout
+  {
+    grid-template-columns:
+      minmax(0, var(--practice-image-column))
+      minmax(0, var(--practice-verse-column)) !important;
+  }
+
+  /* 画像表示枠の横幅と高さ */
+  #practice #pstudy .scene-column .scene-art
+  {
+    box-sizing: border-box !important;
+    flex: 0 0 var(--practice-image-height) !important;
+    width: min(100%, var(--practice-image-width)) !important;
+    height: var(--practice-image-height) !important;
+    min-height: var(--practice-image-height) !important;
+    max-height: var(--practice-image-height) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    overflow: hidden !important;
+  }
+
+  /* 画像全体を枠内に表示。縦横比は維持する */
+  #practice #pstudy .scene-column .scene-art img
+  {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+  }
+
+  /* 上の句・下の句カードの幅と間隔 */
+  #practice #pstudy .practice-verses
+  {
+    display: grid !important;
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(
+          0,
+          min(
+            var(--practice-verse-width),
+            calc((100% - var(--practice-verse-gap)) / 2)
+          )
+        )
+      ) !important;
+    grid-template-rows: minmax(0, 1fr) !important;
+    direction: rtl !important;
+    column-gap: var(--practice-verse-gap) !important;
+    row-gap: 0 !important;
+    justify-content: center !important;
+    align-items: stretch !important;
+    align-content: stretch !important;
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  /* カードを各グリッド列の幅に合わせる */
+  #practice #pstudy .practice-verses .verse-block
+  {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+
+  /* タブレット・スマートフォンでは左右1列にし、画像幅を親に収める */
+  @media (max-width: 760px)
+  {
+    #practice #pstudy > .practice-learning-layout
+    {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    #practice #pstudy .scene-column .scene-art
+    {
+      width: min(100%, var(--practice-image-width)) !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+  }
+</style>
+
 </head>
 <body>
   <header>
