@@ -3,7 +3,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>百人一首記憶アプリ v1.0.18</title>
+<title>百人一首記憶アプリ v1.0.19</title>
 <style>
 :root{--navy:#172b45;--navy2:#243f60;--gold:#c6a45b;--cream:#fbf8f0;--paper:#fffdf8;--ink:#263447;--muted:#718096;--line:#e8e2d6;--green:#287b60;--red:#b94b4b;--shadow:0 12px 34px #26344712}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f7f4ec,#edf1f5);color:var(--ink);font-family:"Yu Gothic UI","Meiryo",sans-serif;min-height:100vh}
@@ -560,6 +560,97 @@ body{background:#e8e1d1}header{display:none!important}main{max-width:none;width:
 }
 </style>
 
+<style id="v1019-layout-grid-correction">
+/* v1.0.19: correct parent grid tracks controlling image and verse-card sizes. */
+#practice #pstudy>.practice-learning-layout{
+ grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)!important;
+}
+#practice #pstudy .scene-column{min-width:0!important;width:100%!important}
+#practice #pstudy .scene-column .scene-art{
+ flex:0 0 280px!important;width:100%!important;height:280px!important;
+ min-height:280px!important;max-height:280px!important;margin:0!important;overflow:hidden!important;
+}
+#practice #pstudy .scene-column .scene-art img{
+ display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;
+}
+#practice #pstudy .practice-verses{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,128px))!important;
+ justify-content:center!important;align-items:stretch!important;gap:10px!important;width:100%!important;
+}
+#practice #pstudy .practice-verses .verse-block{
+ width:100%!important;min-width:0!important;max-width:none!important;
+ min-height:390px!important;height:100%!important;padding:10px 5px!important;
+}
+#practice #pstudy .practice-verses .verse-block h3{max-width:100%!important;overflow-wrap:normal!important}
+#poem-detail .detail-layout{
+ grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)!important;
+}
+#poem-detail .detail-scene-column{min-width:0!important;width:100%!important}
+#poem-detail .detail-scene{
+ flex:0 0 250px!important;width:100%!important;height:250px!important;
+ min-height:250px!important;max-height:250px!important;margin:0!important;object-fit:cover!important;
+}
+#poem-detail .detail-verses{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,128px))!important;
+ justify-content:center!important;align-items:stretch!important;gap:10px!important;width:100%!important;
+}
+#poem-detail .detail-verse{
+ width:100%!important;min-width:0!important;min-height:300px!important;padding:10px 5px!important;
+}
+@media(min-width:761px) and (max-width:999px){
+ #practice #pstudy>.practice-learning-layout,#poem-detail .detail-layout{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:12px!important;
+ }
+ #practice #pstudy .practice-verses,#poem-detail .detail-verses{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;
+ }
+ #practice #pstudy .scene-column .scene-art{height:230px!important;min-height:230px!important;max-height:230px!important}
+ #poem-detail .detail-scene{height:210px!important;min-height:210px!important;max-height:210px!important}
+}
+@media(max-width:760px){
+ #practice #pstudy>.practice-learning-layout{
+  grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important;
+ }
+ #practice #pstudy .scene-column{grid-column:1!important;grid-row:1!important}
+ #practice #pstudy .scene-column .scene-art{
+  flex:0 0 auto!important;width:min(100%,360px)!important;height:auto!important;
+  aspect-ratio:4/3!important;min-height:0!important;max-height:none!important;margin:0 auto!important;
+ }
+ #practice #pstudy .scene-column .scene-art img{width:100%!important;height:100%!important;object-fit:cover!important}
+ #practice #pstudy .practice-poem{
+  grid-column:1!important;grid-row:2!important;width:100%!important;height:auto!important;
+ }
+ #practice #pstudy .practice-verses{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;
+ }
+ #practice #pstudy .practice-verses .verse-block{
+  min-height:280px!important;height:280px!important;padding:8px 4px!important;
+ }
+ #practice #pstudy .practice-verses .verse-block h3{
+  height:220px!important;font-size:clamp(15px,3.5vw,21px)!important;
+ }
+ #poem-detail .detail-layout{
+  grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important;
+ }
+ #poem-detail .detail-scene{
+  flex:0 0 auto!important;width:min(100%,360px)!important;height:auto!important;
+  aspect-ratio:4/3!important;min-height:0!important;max-height:none!important;margin:0 auto!important;
+ }
+ #poem-detail .detail-verses{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;
+ }
+ #poem-detail .detail-verse{min-height:260px!important;padding:8px 4px!important}
+ #poem-detail .detail-verse p{height:215px!important;font-size:clamp(14px,3.4vw,18px)!important}
+}
+@media(max-width:420px){
+ #practice #pstudy .practice-verses,#poem-detail .detail-verses{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ }
+ #practice #pstudy .practice-verses .verse-block,#poem-detail .detail-verse{
+  min-width:0!important;overflow:hidden!important;
+ }
+}
+</style>
 </head>
 <body>
 <header><div class="brand"><div class="crest">歌</div><div><h1>百人一首記憶アプリ</h1><small>聞いて、見て、思い出して、身につける。</small></div></div><div class="version">OFFLINE LEARNING · v1.0.17</div></header>
@@ -862,56 +953,6 @@ groupButtons('p');groupButtons('c');groupButtons('g');toggleCpuLevel();updateHom
 // v1.0.8: removed the board-fixed card preview that caused displaced overlay display.
 
 </script>
-<style id="v1018-image-and-verse-sizing">
-/* v1.0.18: enlarge scenery frames and make verse cards narrower/taller. */
-#practice #pstudy .scene-art{
- flex:0 0 330px!important;width:min(440px,100%)!important;
- height:330px!important;min-height:330px!important;max-height:330px!important;
-}
-#practice #pstudy .scene-art img{width:100%!important;height:100%!important;object-fit:cover!important}
-#practice #pstudy .practice-verses{justify-content:center!important;gap:clamp(12px,2vw,26px)!important}
-#practice #pstudy .verse-block{
- flex:0 1 128px!important;width:128px!important;min-width:0!important;max-width:128px!important;
- min-height:390px!important;padding:18px 9px!important;
-}
-#poem-detail .detail-scene{
- flex:0 0 270px!important;width:min(360px,100%)!important;
- height:270px!important;min-height:270px!important;max-height:270px!important;object-fit:cover!important;
-}
-#poem-detail .detail-verses{
- grid-template-columns:repeat(2,minmax(0,132px))!important;justify-content:center!important;gap:10px!important;
-}
-#poem-detail .detail-verse{width:100%!important;min-width:0!important;padding:10px 5px!important}
-@media(max-width:760px){
- #practice #pstudy .scene-art{
-  flex:0 0 auto!important;width:min(300px,100%)!important;height:auto!important;
-  aspect-ratio:4/3!important;min-height:0!important;max-height:none!important;
- }
- #practice #pstudy .scene-art img{width:100%!important;height:100%!important;object-fit:cover!important}
- #practice #pstudy .practice-verses{
-  display:flex!important;flex-wrap:nowrap!important;justify-content:center!important;gap:clamp(8px,3vw,16px)!important;
- }
- #practice #pstudy .verse-block{
-  flex:0 1 min(42vw,140px)!important;width:min(42vw,140px)!important;
-  max-width:140px!important;min-width:0!important;min-height:300px!important;padding:12px 5px!important;
- }
- #poem-detail .detail-scene{
-  flex:0 0 auto!important;width:min(320px,100%)!important;height:auto!important;
-  aspect-ratio:4/3!important;min-height:0!important;max-height:none!important;
- }
- #poem-detail .detail-verses{
-  grid-template-columns:repeat(2,minmax(0,132px))!important;justify-content:center!important;
- }
- #poem-detail .detail-verse{min-height:260px!important}
-}
-@media(max-height:700px) and (min-width:761px){
- #practice #pstudy .scene-art{
-  flex-basis:240px!important;height:240px!important;min-height:240px!important;max-height:240px!important;
- }
- #poem-detail .detail-scene{
-  flex-basis:220px!important;height:220px!important;min-height:220px!important;max-height:220px!important;
- }
-}
-</style>
+
 
 </body></html>
