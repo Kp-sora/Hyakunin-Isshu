@@ -3,7 +3,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>百人一首記憶アプリ v1.0.20</title>
+<title>百人一首記憶アプリ v1.0.21</title>
 <style>
 :root{--navy:#172b45;--navy2:#243f60;--gold:#c6a45b;--cream:#fbf8f0;--paper:#fffdf8;--ink:#263447;--muted:#718096;--line:#e8e2d6;--green:#287b60;--red:#b94b4b;--shadow:0 12px 34px #26344712}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f7f4ec,#edf1f5);color:var(--ink);font-family:"Yu Gothic UI","Meiryo",sans-serif;min-height:100vh}
@@ -653,7 +653,7 @@ body{background:#e8e1d1}header{display:none!important}main{max-width:none;width:
 </style>
 
 <style id="v1020-layout-and-image-ratio">
-/* v1.0.20: slightly wider verse cards, a little more spacing, and undistorted images. */
+/* v1.0.21: slightly wider verse cards, a little more spacing, and undistorted images. */
 #practice #pstudy>.practice-learning-layout,
 #poem-detail .detail-layout{
  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;
@@ -698,6 +698,225 @@ body{background:#e8e1d1}header{display:none!important}main{max-width:none;width:
 }
 </style>
 
+<style id="practice-adjustable-layout-controls">
+  /*
+    練習画面・ゲーム画面のサイズ調整用設定
+    下の数値を変更すると、各表示サイズを調整できます。
+  */
+  #practice #pstudy
+  {
+    /* 上の句・下の句カード1枚の最大横幅 */
+    --practice-verse-width: 160px;
+
+    /* 上の句と下の句の間隔 */
+    --practice-verse-gap: 75px;
+
+    /* 画像表示枠の横幅 */
+    --practice-image-width: 460px;
+
+    /* 画像表示枠の高さ */
+    --practice-image-height: 345px;
+
+    /* 意味の枠の横幅 */
+    --practice-meaning-width: 60%;
+
+    /* 意味の枠の高さ（最小・最大） */
+    --practice-meaning-min-height: 60px;
+    --practice-meaning-max-height: 150px;
+
+    /* 意味の枠の内側余白 */
+    --practice-meaning-padding: 16px 22px;
+
+    /* 意味の枠の位置（横方向・縦方向の移動量） */
+    --practice-meaning-offset-x: 190px;
+    --practice-meaning-offset-y: 0px;
+
+    /* 左側（意味・画像）全体の位置。右・下を正の値で指定 */
+    --practice-scene-offset-x: 125px;
+    --practice-scene-offset-y: 50px;
+
+    /* 右側（上の句・下の句）全体の位置。左・上を負の値で指定 */
+    --practice-verse-group-offset-x: -125px;
+    --practice-verse-group-offset-y: 0px;
+
+    /* 左側（意味・画像）の横幅比率 */
+    --practice-image-column: 1.08fr;
+
+    /* 右側（上の句・下の句）の横幅比率 */
+    --practice-verse-column: .92fr;
+  }
+
+  /* ゲームのかるた札の文字設定 */
+  :root
+  {
+    /* 札に表示する文字の大きさ */
+    --karuta-card-font-size: 18px;
+
+    /* 札の文字を改行する文字数（1行あたり） */
+    --karuta-card-line-chars: 5;
+  }
+
+  #practice #pstudy > .practice-learning-layout
+  {
+    grid-template-columns:
+      minmax(0, var(--practice-image-column))
+      minmax(0, var(--practice-verse-column)) !important;
+  }
+
+  /* 意味・画像のまとまりを移動する設定 */
+  #practice #pstudy .practice-learning-layout .scene-column
+  {
+    transform: translate(var(--practice-scene-offset-x), var(--practice-scene-offset-y)) !important;
+  }
+
+  /* 上の句・下の句のまとまりを移動する設定 */
+  #practice #pstudy .practice-learning-layout .practice-poem
+  {
+    transform: translate(var(--practice-verse-group-offset-x), var(--practice-verse-group-offset-y)) !important;
+  }
+
+  /* 意味の枠の横幅・高さ・内側余白 */
+  #practice #pstudy .practice-learning-layout .practice-meaning
+  {
+    box-sizing: border-box !important;
+    width: min(100%, var(--practice-meaning-width)) !important;
+    min-height: var(--practice-meaning-min-height) !important;
+    max-height: var(--practice-meaning-max-height) !important;
+    padding: var(--practice-meaning-padding) !important;
+    transform: translate(var(--practice-meaning-offset-x), var(--practice-meaning-offset-y)) !important;
+    overflow: auto !important;
+  }
+
+  /* 画像表示枠の横幅と高さ */
+  #practice #pstudy .scene-column .scene-art
+  {
+    box-sizing: border-box !important;
+    flex: 0 0 var(--practice-image-height) !important;
+    width: min(100%, var(--practice-image-width)) !important;
+    height: var(--practice-image-height) !important;
+    min-height: var(--practice-image-height) !important;
+    max-height: var(--practice-image-height) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    overflow: hidden !important;
+  }
+
+  /* 画像全体を枠内に表示。縦横比は維持する */
+  #practice #pstudy .scene-column .scene-art img
+  {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+  }
+
+  /* 上の句・下の句カードの幅と間隔 */
+  #practice #pstudy .practice-verses
+  {
+    display: grid !important;
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(
+          0,
+          min(
+            var(--practice-verse-width),
+            calc((100% - var(--practice-verse-gap)) / 2)
+          )
+        )
+      ) !important;
+    grid-template-rows: minmax(0, 1fr) !important;
+    direction: rtl !important;
+    column-gap: var(--practice-verse-gap) !important;
+    row-gap: 0 !important;
+    justify-content: center !important;
+    align-items: stretch !important;
+    align-content: stretch !important;
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  #practice #pstudy .practice-verses .verse-block
+  {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+
+  /* ゲーム画面の札：文字を中央に配置し、枠からはみ出しても描画する */
+  .game-active #gplay .game-card
+  {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    box-sizing: border-box !important;
+    padding: 10px 8px !important;
+    text-align: center !important;
+    line-height: 1.35 !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    border: 4px solid #174b35 !important;
+    font-size: var(--karuta-card-font-size) !important;
+    writing-mode: vertical-rl !important;
+    text-orientation: upright !important;
+  }
+
+  /* 札の文字や拡大表示を、カード一覧・畳の枠で切り取らない */
+  .game-active #gplay #gcards,
+  .game-active #gplay .karuta-board
+  {
+    overflow: visible !important;
+  }
+
+  /* 読み仮名と意味の文字を読みやすく拡大する */
+  #practice #pstudy .practice-verses .verse-block .reading
+  {
+    font-size: clamp(14px, 1.1vw, 17px) !important;
+    line-height: 1.65 !important;
+  }
+  #practice #pstudy .practice-learning-layout .practice-meaning
+  {
+    font-size: 17px !important;
+    line-height: 1.8 !important;
+  }
+  @media(max-width:760px)
+  {
+    #practice #pstudy .practice-verses .verse-block .reading
+    {
+      font-size: clamp(13px, 3.2vw, 16px) !important;
+    }
+    #practice #pstudy .practice-learning-layout .practice-meaning
+    {
+      font-size: 16px !important;
+    }
+  }
+
+  /* カード内側に重ねていた細い装飾枠を非表示にする */
+  .game-active #gplay .game-card::before
+  {
+    content: none !important;
+    display: none !important;
+    border: 0 !important;
+  }
+
+  @media (max-width: 760px)
+  {
+    #practice #pstudy > .practice-learning-layout
+    {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    #practice #pstudy .scene-column .scene-art
+    {
+      width: min(100%, var(--practice-image-width)) !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+  }
+</style>
 </head>
 <body>
 <header><div class="brand"><div class="crest">歌</div><div><h1>百人一首記憶アプリ</h1><small>聞いて、見て、思い出して、身につける。</small></div></div><div class="version">OFFLINE LEARNING · v1.0.17</div></header>
@@ -931,12 +1150,14 @@ function createKarutaField(deck){
  const box=document.getElementById('gcards');box.innerHTML='';gCardMap.clear();
  [...deck].sort(()=>Math.random()-.5).forEach(poem=>{
   const card=document.createElement('button');card.type='button';card.className='game-card';card.dataset.poem=poem.n;
-  const sourceText=String(poem.shimo||'').trim();
-  const parts=sourceText.split(/[\s　]+/u).filter(Boolean);
-  parts.forEach((phrase,index)=>{
+  const sourceText=String(poem.sread||'').normalize('NFKC').replace(/[ァ-ヶ]/gu,char=>String.fromCharCode(char.charCodeAt(0)-0x60)).replace(/\s/gu,'').replace(/　/gu,'').trim();
+  const configuredChars=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--karuta-card-line-chars'),10);
+  const charsPerLine=Number.isFinite(configuredChars)&&configuredChars>0?configuredChars:5;
+  const characters=Array.from(sourceText);
+  for(let index=0;index<characters.length;index+=charsPerLine){
    if(index)card.appendChild(document.createElement('br'));
-   card.appendChild(document.createTextNode(phrase));
-  });
+   card.appendChild(document.createTextNode(characters.slice(index,index+charsPerLine).join('')));
+  }
   card.setAttribute('aria-label',`第${poem.n}首 ${poem.shimo}`);
   card.addEventListener('click',()=>selectKarutaCard(card));
   box.appendChild(card);gCardMap.set(poem.n,card);
