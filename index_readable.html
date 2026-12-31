@@ -4031,6 +4031,14 @@
     --practice-meaning-offset-x: 145px;
     --practice-meaning-offset-y: 0px;
 
+    /* 左側（意味・画像）全体の位置。右・下を正の値で指定 */
+    --practice-scene-offset-x: 0px;
+    --practice-scene-offset-y: 0px;
+
+    /* 右側（上の句・下の句）全体の位置。左・上を負の値で指定 */
+    --practice-verse-group-offset-x: 0px;
+    --practice-verse-group-offset-y: 0px;
+
     /* 左側（意味・画像）の横幅比率 */
     --practice-image-column: 1.08fr;
 
@@ -4053,6 +4061,18 @@
     grid-template-columns:
       minmax(0, var(--practice-image-column))
       minmax(0, var(--practice-verse-column)) !important;
+  }
+
+  /* 意味・画像のまとまりを移動する設定 */
+  #practice #pstudy .practice-learning-layout .scene-column
+  {
+    transform: translate(var(--practice-scene-offset-x), var(--practice-scene-offset-y)) !important;
+  }
+
+  /* 上の句・下の句のまとまりを移動する設定 */
+  #practice #pstudy .practice-learning-layout .practice-poem
+  {
+    transform: translate(var(--practice-verse-group-offset-x), var(--practice-verse-group-offset-y)) !important;
   }
 
   /* 意味の枠の横幅・高さ・内側余白 */
@@ -4125,18 +4145,28 @@
     max-width: none !important;
   }
 
-  /* ゲーム画面の札：指定文字数でのみ改行し、濃い緑の太い枠線にする */
+  /* ゲーム画面の札：文字を中央に配置し、枠からはみ出しても描画する */
   .game-active #gplay .game-card
   {
-    display: block !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
     box-sizing: border-box !important;
     padding: 10px 8px !important;
     text-align: center !important;
-    vertical-align: top !important;
     line-height: 1.35 !important;
     white-space: nowrap !important;
+    overflow: visible !important;
     border: 4px solid #174b35 !important;
     font-size: var(--karuta-card-font-size) !important;
+  }
+
+  /* 札の文字や拡大表示を、カード一覧・畳の枠で切り取らない */
+  .game-active #gplay #gcards,
+  .game-active #gplay .karuta-board
+  {
+    overflow: visible !important;
   }
 
   /* カード内側に重ねていた細い装飾枠を非表示にする */
