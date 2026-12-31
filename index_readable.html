@@ -4033,6 +4033,7 @@
         </div>
       </div>
       <nav>
+        <!-- 練習機能を一時停止：ナビゲーションカード
         <button class="navcard blue" onclick="show('practice')">
           <div aria-hidden="true" class="navicon">
             <svg viewbox="0 0 48 48">
@@ -4049,6 +4050,8 @@
             音声と情景で一首ずつ覚える
           </small>
         </button>
+        -->
+
         <button class="navcard green" onclick="show('challenge')">
           <div aria-hidden="true" class="navicon">
             <svg viewbox="0 0 48 48">
@@ -4121,11 +4124,15 @@
         <div class="notice" id="todaytip">
           まずは練習で10首に触れてみましょう。
         </div>
+        <!-- 練習機能を一時停止：ホーム画面の開始ボタン
         <button onclick="show('practice')">
           練習を始める →
         </button>
+        -->
+
       </div>
     </section>
+    <!-- 練習機能を一時停止：練習画面全体
     <section class="hidden" id="practice">
       <div class="panel">
         <div class="row between">
@@ -4256,6 +4263,7 @@
         </div>
       </div>
     </section>
+    -->
     <section class="hidden" id="challenge">
       <div class="panel">
         <div class="row between">
@@ -4718,6 +4726,7 @@
       }
       document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));
       document.getElementById(id).classList.remove('hidden');
+      /* 練習機能を一時停止：show() の練習画面初期化
       if(id==='practice'){
         pDeck=[];
         pIndex=0;
@@ -4726,6 +4735,7 @@
         ['pselect','pstudy','pquiz','presult'].forEach(x=>document.getElementById(x).classList.add('hidden'));
         document.getElementById('pselect').classList.remove('hidden');
       }
+      */
       if(id==='challenge'){
         cDeck=[];
         cIndex=0;
@@ -4863,6 +4873,7 @@
       first.onerror=continueReading;
       speechSynthesis.speak(first);
     }
+    /* 練習機能を一時停止：練習の開始・表示・音声・クイズ処理
     function startPractice(){
       if(!pGroups.length){
         alert('グループを選択してください');
@@ -4953,6 +4964,7 @@
       pIndex++;
       practiceQuizShow()
     }
+    */
     function norm(s){
       return s.normalize('NFKC').toLowerCase().replace(/[\\s　、。，．・「」『』（）()\\-ー]/g,'').replace(/ゔ/g,'う゛')
     }
@@ -5402,7 +5414,7 @@
       o.textContent=`第${i}グループ`;
       document.getElementById('dgroup').appendChild(o)
     }
-    groupButtons('p');
+    // groupButtons('p'); // 練習機能を一時停止
     groupButtons('c');
     groupButtons('g');
     toggleCpuLevel();
