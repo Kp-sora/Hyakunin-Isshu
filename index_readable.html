@@ -4125,7 +4125,7 @@
     max-width: none !important;
   }
 
-  /* ゲーム画面の札：文字を上から表示し、濃い緑の枠線にする */
+  /* ゲーム画面の札：指定文字数でのみ改行し、濃い緑の太い枠線にする */
   .game-active #gplay .game-card
   {
     display: block !important;
@@ -4134,9 +4134,17 @@
     text-align: center !important;
     vertical-align: top !important;
     line-height: 1.35 !important;
-    white-space: normal !important;
-    border: 2px solid #174b35 !important;
+    white-space: nowrap !important;
+    border: 4px solid #174b35 !important;
     font-size: var(--karuta-card-font-size) !important;
+  }
+
+  /* カード内側に重ねていた細い装飾枠を非表示にする */
+  .game-active #gplay .game-card::before
+  {
+    content: none !important;
+    display: none !important;
+    border: 0 !important;
   }
 
   @media (max-width: 760px)
