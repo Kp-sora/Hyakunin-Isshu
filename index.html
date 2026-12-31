@@ -3,7 +3,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>百人一首記憶アプリ v1.0.19</title>
+<title>百人一首記憶アプリ v1.0.20</title>
 <style>
 :root{--navy:#172b45;--navy2:#243f60;--gold:#c6a45b;--cream:#fbf8f0;--paper:#fffdf8;--ink:#263447;--muted:#718096;--line:#e8e2d6;--green:#287b60;--red:#b94b4b;--shadow:0 12px 34px #26344712}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f7f4ec,#edf1f5);color:var(--ink);font-family:"Yu Gothic UI","Meiryo",sans-serif;min-height:100vh}
@@ -651,6 +651,53 @@ body{background:#e8e1d1}header{display:none!important}main{max-width:none;width:
  }
 }
 </style>
+
+<style id="v1020-layout-and-image-ratio">
+/* v1.0.20: slightly wider verse cards, a little more spacing, and undistorted images. */
+#practice #pstudy>.practice-learning-layout,
+#poem-detail .detail-layout{
+ grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;
+}
+#practice #pstudy .practice-verses,
+#poem-detail .detail-verses{
+ grid-template-columns:repeat(2,minmax(0,136px))!important;
+ gap:14px!important;
+}
+#practice #pstudy .scene-column .scene-art img{
+ object-fit:contain!important;
+ object-position:center!important;
+ background:#e8e1d1!important;
+}
+#poem-detail .detail-scene{
+ object-fit:contain!important;
+ object-position:center!important;
+ background:#e8e1d1!important;
+}
+@media(min-width:761px) and (max-width:999px){
+ #practice #pstudy>.practice-learning-layout,
+ #poem-detail .detail-layout{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ }
+ #practice #pstudy .practice-verses,
+ #poem-detail .detail-verses{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:12px!important;
+ }
+}
+@media(max-width:760px){
+ #practice #pstudy .practice-verses,
+ #poem-detail .detail-verses{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;
+ }
+ #practice #pstudy .scene-column .scene-art img,
+ #poem-detail .detail-scene{
+  object-fit:contain!important;
+  object-position:center!important;
+ }
+}
+</style>
+
 </head>
 <body>
 <header><div class="brand"><div class="crest">歌</div><div><h1>百人一首記憶アプリ</h1><small>聞いて、見て、思い出して、身につける。</small></div></div><div class="version">OFFLINE LEARNING · v1.0.17</div></header>
