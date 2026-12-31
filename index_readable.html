@@ -4000,22 +4000,32 @@
 
 <style id="practice-adjustable-layout-controls">
   /*
-    練習画面のサイズ調整用設定
-    下の数値を変更すると、練習画面のレイアウトを調整できます。
+    練習画面・ゲーム画面のサイズ調整用設定
+    下の数値を変更すると、各表示サイズを調整できます。
   */
   #practice #pstudy
   {
     /* 上の句・下の句カード1枚の最大横幅 */
-    --practice-verse-width: 136px;
+    --practice-verse-width: 160px;
 
     /* 上の句と下の句の間隔 */
-    --practice-verse-gap: 14px;
+    --practice-verse-gap: 75px;
 
-    /* 画像表示枠の横幅。px または % で指定 */
-    --practice-image-width: 100%;
+    /* 画像表示枠の横幅 */
+    --practice-image-width: 480px;
 
     /* 画像表示枠の高さ */
-    --practice-image-height: 280px;
+    --practice-image-height: 360px;
+
+    /* 意味の枠の横幅 */
+    --practice-meaning-width: 100%;
+
+    /* 意味の枠の高さ（最小・最大） */
+    --practice-meaning-min-height: 80px;
+    --practice-meaning-max-height: 180px;
+
+    /* 意味の枠の内側余白 */
+    --practice-meaning-padding: 16px 22px;
 
     /* 左側（意味・画像）の横幅比率 */
     --practice-image-column: 1.08fr;
@@ -4024,12 +4034,32 @@
     --practice-verse-column: .92fr;
   }
 
-  /* 左側の画像・意味と右側の句の領域比率 */
+  /* ゲームのかるた札の文字設定 */
+  :root
+  {
+    /* 札に表示する文字の大きさ */
+    --karuta-card-font-size: 12px;
+
+    /* 札の文字を改行する文字数（1行あたり） */
+    --karuta-card-line-chars: 5;
+  }
+
   #practice #pstudy > .practice-learning-layout
   {
     grid-template-columns:
       minmax(0, var(--practice-image-column))
       minmax(0, var(--practice-verse-column)) !important;
+  }
+
+  /* 意味の枠の横幅・高さ・内側余白 */
+  #practice #pstudy .practice-learning-layout .practice-meaning
+  {
+    box-sizing: border-box !important;
+    width: min(100%, var(--practice-meaning-width)) !important;
+    min-height: var(--practice-meaning-min-height) !important;
+    max-height: var(--practice-meaning-max-height) !important;
+    padding: var(--practice-meaning-padding) !important;
+    overflow: auto !important;
   }
 
   /* 画像表示枠の横幅と高さ */
@@ -4082,7 +4112,6 @@
     width: 100% !important;
   }
 
-  /* カードを各グリッド列の幅に合わせる */
   #practice #pstudy .practice-verses .verse-block
   {
     box-sizing: border-box !important;
@@ -4091,7 +4120,12 @@
     max-width: none !important;
   }
 
-  /* タブレット・スマートフォンでは左右1列にし、画像幅を親に収める */
+  /* ゲーム画面の札の文字サイズ */
+  .game-active #gplay .game-card
+  {
+    font-size: var(--karuta-card-font-size) !important;
+  }
+
   @media (max-width: 760px)
   {
     #practice #pstudy > .practice-learning-layout
@@ -5308,12 +5342,14 @@
       gCardMap.clear();
       [...deck].sort(()=>Math.random()-.5).forEach(poem=>{
       const card=document.createElement('button');card.type='button';card.className='game-card';card.dataset.poem=poem.n;
-      const sourceText=String(poem.shimo||'').trim();
-      const parts=sourceText.split(/[\s　]+/u).filter(Boolean);
-      parts.forEach((phrase,index)=>{
-      if(index)card.appendChild(document.createElement('br'));
-      card.appendChild(document.createTextNode(phrase));
-      });
+      const sourceText=String(poem.shimo||'').replace(/[\\s　]+/gu,'').trim();
+      const configuredChars=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--karuta-card-line-chars'),10);
+      const charsPerLine=Number.isFinite(configuredChars)&&configuredChars>0?configuredChars:5;
+      const characters=Array.from(sourceText);
+      for(let index=0;index<characters.length;index+=charsPerLine){
+        if(index)card.appendChild(document.createElement('br'));
+        card.appendChild(document.createTextNode(characters.slice(index,index+charsPerLine).join('')));
+      }
       card.setAttribute('aria-label',`第${poem.n}首 ${poem.shimo}`);
       card.addEventListener('click',()=>selectKarutaCard(card));
       box.appendChild(card);gCardMap.set(poem.n,card);
