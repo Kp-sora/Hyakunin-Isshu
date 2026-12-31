@@ -4125,9 +4125,18 @@
     max-width: none !important;
   }
 
-  /* ゲーム画面の札の文字サイズ */
+  /* ゲーム画面の札：ひらがなを上寄せで表示し、濃い緑の枠線にする */
   .game-active #gplay .game-card
   {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    padding: 10px 8px !important;
+    gap: 0 !important;
+    text-align: center !important;
+    white-space: normal !important;
+    border: 2px solid #174b35 !important;
     font-size: var(--karuta-card-font-size) !important;
   }
 
@@ -5347,7 +5356,7 @@
       gCardMap.clear();
       [...deck].sort(()=>Math.random()-.5).forEach(poem=>{
       const card=document.createElement('button');card.type='button';card.className='game-card';card.dataset.poem=poem.n;
-      const sourceText=String(poem.shimo||'').replace(/[\\s　]+/gu,'').trim();
+      const sourceText=String(poem.sread||'').replace(/[\s　]+/gu,'').trim();
       const configuredChars=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--karuta-card-line-chars'),10);
       const charsPerLine=Number.isFinite(configuredChars)&&configuredChars>0?configuredChars:5;
       const characters=Array.from(sourceText);
