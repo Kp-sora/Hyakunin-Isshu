@@ -4027,6 +4027,10 @@
     /* 意味の枠の内側余白 */
     --practice-meaning-padding: 16px 22px;
 
+    /* 意味の枠の位置（横方向・縦方向の移動量） */
+    --practice-meaning-offset-x: 0px;
+    --practice-meaning-offset-y: 0px;
+
     /* 左側（意味・画像）の横幅比率 */
     --practice-image-column: 1.08fr;
 
@@ -4059,6 +4063,7 @@
     min-height: var(--practice-meaning-min-height) !important;
     max-height: var(--practice-meaning-max-height) !important;
     padding: var(--practice-meaning-padding) !important;
+    transform: translate(var(--practice-meaning-offset-x), var(--practice-meaning-offset-y)) !important;
     overflow: auto !important;
   }
 
