@@ -866,11 +866,13 @@
         }
       }
       /* v1.0.5 layout and learning refinements */
+      /* 練習画面：歌番号・上の句・下の句・作者名を表示するカード */
       .practice-poem
       {
         text-align:left;
         padding:20px 24px
       }
+      /* 練習画面：上の句と下の句を並べる領域 */
       .practice-verses
       {
         display:grid;
@@ -1396,6 +1398,7 @@
         font-size:14px;
         text-align:left
       }
+      /* 練習画面：歌の意味・現代語訳を表示する領域 */
       .practice-meaning
       {
         grid-column:1/-1;
@@ -1407,6 +1410,7 @@
         line-height:1.9;
         font-size:15px
       }
+      /* 練習画面：音声や前後移動などの操作ボタン */
       .practice-actions
       {
         grid-column:1/-1;
@@ -2135,6 +2139,7 @@
           flex-direction:column
         }
       }
+      /* 練習画面：意味・情景画像と歌カードを配置する全体レイアウト */
       .practice-learning-layout
       {
         display:grid;
@@ -2806,6 +2811,7 @@
         min-width:0!important;
         margin-top:14px!important;
       }
+      /* 練習画面左側：歌の意味と情景画像 */
       #practice #pstudy .scene-column
       {
         grid-column:1!important;
@@ -2838,6 +2844,7 @@
         margin:0!important;
         overflow:hidden!important;
       }
+      /* 練習画面の情景画像：縦横比を保って表示 */
       #practice #pstudy .scene-art img
       {
         width:100%!important;
@@ -2867,6 +2874,7 @@
         text-align:center!important;
         margin:0 0 10px!important
       }
+      /* 練習画面右側：上の句と下の句の表示領域 */
       #practice #pstudy .practice-verses
       {
         display:grid!important;
@@ -2942,6 +2950,7 @@
         margin:10px 0 0!important;
         text-align:center!important
       }
+      /* 練習画面下部：操作ボタンの配置と間隔 */
       #practice #pstudy .practice-actions
       {
         display:flex!important;
@@ -3516,6 +3525,7 @@
     }
     @media(max-width:760px)
     {
+      /* 練習画面の最終レイアウト調整：学習内容全体の配置 */
       #practice #pstudy>.practice-learning-layout
       {
         grid-column:1/-1!important;
@@ -4033,7 +4043,7 @@
         </div>
       </div>
       <nav>
-        <!-- 練習機能を一時停止：ナビゲーションカード
+        <!-- ホーム画面：練習モードを開くメニューカード -->
         <button class="navcard blue" onclick="show('practice')">
           <div aria-hidden="true" class="navicon">
             <svg viewbox="0 0 48 48">
@@ -4050,7 +4060,6 @@
             音声と情景で一首ずつ覚える
           </small>
         </button>
-        -->
 
         <button class="navcard green" onclick="show('challenge')">
           <div aria-hidden="true" class="navicon">
@@ -4124,15 +4133,14 @@
         <div class="notice" id="todaytip">
           まずは練習で10首に触れてみましょう。
         </div>
-        <!-- 練習機能を一時停止：ホーム画面の開始ボタン
+        <!-- ホーム画面：練習を直接開始するボタン -->
         <button onclick="show('practice')">
           練習を始める →
         </button>
-        -->
 
       </div>
     </section>
-    <!-- 練習機能を一時停止：練習画面全体
+    <!-- 練習画面：範囲選択、歌の学習、練習クイズ、結果表示をまとめる -->
     <section class="hidden" id="practice">
       <div class="panel">
         <div class="row between">
@@ -4148,6 +4156,7 @@
             ホーム
           </button>
         </div>
+        <!-- 練習画面：学習するグループを選択する領域 -->
         <div id="pselect">
           <h3>
             学習する範囲を選択
@@ -4166,6 +4175,7 @@
           <div class="groups" id="pgroups">
           </div>
         </div>
+        <!-- 練習画面：選択した歌の本文・読み・意味・情景を表示する領域 -->
         <div class="hidden" id="pstudy">
           <div class="row between">
             <span class="pill" id="pcount">
@@ -4173,6 +4183,7 @@
             <span class="muted" id="ppos">
             </span>
           </div>
+          <!-- 学習内容の配置：左に意味と情景画像、右に上の句と下の句 -->
           <div class="practice-learning-layout">
             <div class="scene-column">
               <div class="practice-meaning" id="pmeaning">
@@ -4211,6 +4222,7 @@
               </div>
             </div>
           </div>
+          <!-- 学習操作：読み上げ、下の句の表示切替、前後の歌への移動 -->
           <div class="row practice-actions">
             <button onclick="speakCurrent()">
               音声を聞く
@@ -4226,6 +4238,7 @@
             </button>
           </div>
         </div>
+        <!-- 練習クイズ：上の句に合う下の句を選ぶ領域 -->
         <div class="hidden" id="pquiz">
           <h3>
             練習クイズ
@@ -4249,6 +4262,7 @@
             </button>
           </div>
         </div>
+        <!-- 練習結果：正解数と終了メッセージを表示する領域 -->
         <div class="hidden" id="presult">
           <h2>
             練習完了
@@ -4263,7 +4277,6 @@
         </div>
       </div>
     </section>
-    -->
     <section class="hidden" id="challenge">
       <div class="panel">
         <div class="row between">
@@ -4726,7 +4739,7 @@
       }
       document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));
       document.getElementById(id).classList.remove('hidden');
-      /* 練習機能を一時停止：show() の練習画面初期化
+      // 練習画面を開くたびに、選択範囲と進行状況を初期化する。
       if(id==='practice'){
         pDeck=[];
         pIndex=0;
@@ -4735,7 +4748,6 @@
         ['pselect','pstudy','pquiz','presult'].forEach(x=>document.getElementById(x).classList.add('hidden'));
         document.getElementById('pselect').classList.remove('hidden');
       }
-      */
       if(id==='challenge'){
         cDeck=[];
         cIndex=0;
@@ -4837,6 +4849,7 @@
       return u;
     }
     let audioToken=0,audioTimeout=null;
+    // 練習音声の停止：予約中の読み上げや待機タイマーも解除する。
     function stopPracticeAudio(){
       audioToken++;
       if(practiceSpeakTimer){
@@ -4873,7 +4886,8 @@
       first.onerror=continueReading;
       speechSynthesis.speak(first);
     }
-    /* 練習機能を一時停止：練習の開始・表示・音声・クイズ処理
+    // 選択されたグループの百人一首を練習用デッキにし、最初の歌を表示する。
+    // 練習開始：選択したグループの歌を準備し、学習画面へ切り替える。
     function startPractice(){
       if(!pGroups.length){
         alert('グループを選択してください');
@@ -4887,6 +4901,7 @@
       document.getElementById('pstudy').classList.remove('hidden');
       showPractice()
     }
+    // 歌の表示更新：現在の歌番号に合わせて本文・読み・意味・画像を差し替える。
     function showPractice(){
       let x=pDeck[pIndex];
       if(!x){
@@ -4912,26 +4927,31 @@
       if(practiceSpeakTimer)clearTimeout(practiceSpeakTimer);
       practiceSpeakTimer=setTimeout(()=>{practiceSpeakTimer=null;speak(x.kread+'、'+x.sread)},250)
     }
+    // 現在表示中の歌を音声で読み上げる。
     function speakCurrent(){
       let x=pDeck[pIndex];
       speak(x.kread+'、'+x.sread)
     }
+    // 下の句と読み仮名を表示／非表示に切り替える。
     function toggleAnswer(){
       let e=document.getElementById('pshimo'),r=document.getElementById('psread');
       let hide=e.style.display!=='none';
       e.style.display=hide?'none':'block';
       r.style.display=hide?'none':'block'
     }
+    // 次の歌へ進む。最後の歌を超えないようにする。
     function nextPractice(){
       if(pIndex>=pDeck.length-1)return;
       pIndex++;
       showPractice()
     }
+    // 前の歌へ戻る。最初の歌より前には戻らない。
     function prevPractice(){
       if(pIndex<=0)return;
       pIndex--;
       showPractice()
     }
+    // 練習クイズ開始：学習した歌をシャッフルして出題画面へ移動する。
     function startPQuiz(){
       stopPracticeAudio();
       document.getElementById('pstudy').classList.add('hidden');
@@ -4942,6 +4962,7 @@
       pAnswers=0;
       practiceQuizShow()
     }
+    // クイズ問題表示：上の句と選択肢を表示し、回答を受け付ける。
     function practiceQuizShow(){
       if(pIndex>=pDeck.length){
         document.getElementById('pquiz').classList.add('hidden');
@@ -4960,11 +4981,12 @@
       document.getElementById('pqfeedback').textContent='';
       document.getElementById('pqnext').disabled=true
     }
+    // クイズの次の問題へ進む。
     function practiceQuizNext(){
       pIndex++;
       practiceQuizShow()
     }
-    */
+    // ここまでが練習の進行・表示・読み上げ・確認クイズの処理。
     function norm(s){
       return s.normalize('NFKC').toLowerCase().replace(/[\\s　、。，．・「」『』（）()\\-ー]/g,'').replace(/ゔ/g,'う゛')
     }
@@ -5414,7 +5436,8 @@
       o.textContent=`第${i}グループ`;
       document.getElementById('dgroup').appendChild(o)
     }
-    // groupButtons('p'); // 練習機能を一時停止
+    // 練習画面のグループ選択ボタンを10グループ分生成する。
+    groupButtons('p');
     groupButtons('c');
     groupButtons('g');
     toggleCpuLevel();
