@@ -3,7 +3,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>百人一首記憶アプリ v1.0.15</title>
+<title>百人一首記憶アプリ v1.0.16</title>
 <style>
 :root{--navy:#172b45;--navy2:#243f60;--gold:#c6a45b;--cream:#fbf8f0;--paper:#fffdf8;--ink:#263447;--muted:#718096;--line:#e8e2d6;--green:#287b60;--red:#b94b4b;--shadow:0 12px 34px #26344712}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f7f4ec,#edf1f5);color:var(--ink);font-family:"Yu Gothic UI","Meiryo",sans-serif;min-height:100vh}
@@ -312,10 +312,98 @@ body{background:#e8e1d1}header{display:none!important}main{max-width:none;width:
  .game-active #gplay .game-instructions{font-size:11px}
 }
 
+
+/* v1.0.16: responsive practice alignment and proportionally larger karuta text */
+#practice>.panel{
+ width:100%!important;min-height:100dvh!important;height:auto!important;
+ overflow:visible!important;
+ padding-bottom:max(24px,env(safe-area-inset-bottom))!important;
+}
+#practice #pstudy{width:100%!important;max-width:none!important;min-width:0!important}
+#practice #pstudy .practice-learning-layout{
+ display:grid!important;
+ grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;
+ grid-template-rows:minmax(0,1fr)!important;
+ width:100%!important;max-width:none!important;min-width:0!important;
+ margin-left:0!important;margin-right:0!important;
+ justify-self:stretch!important;align-self:stretch!important;
+ box-sizing:border-box!important;
+ gap:clamp(12px,1.8vw,26px)!important;
+}
+#practice #pstudy .scene-column,
+#practice #pstudy .practice-poem{min-width:0!important;max-width:none!important}
+#practice #pstudy .practice-poem{width:100%!important;justify-self:stretch!important}
+#practice #pstudy .practice-verses{
+ width:100%!important;min-width:0!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+}
+#practice #pstudy .verse-block{
+ grid-template-columns:auto minmax(0,1fr)!important;
+ width:100%!important;min-width:0!important;
+}
+#practice #pstudy .verse-block .reading{
+ grid-column:1!important;grid-row:2!important;
+ justify-self:center!important;align-self:center!important;
+ margin:0 4px 0 0!important;
+}
+#practice #pstudy .verse-block h3{
+ grid-column:2!important;grid-row:2!important;
+ height:clamp(240px,42vh,440px)!important;
+ max-width:100%!important;
+}
+#practice #pstudy .practice-actions{
+ justify-content:center!important;
+ margin-left:0!important;margin-right:0!important;
+}
+@media(min-width:761px) and (max-width:999px){
+ #practice #pstudy .practice-learning-layout{
+  grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)!important;
+  gap:12px!important;
+ }
+ #practice #pstudy .verse-block{padding:8px 5px!important}
+ #practice #pstudy .verse-block h3{
+  height:clamp(230px,40vh,390px)!important;
+  font-size:clamp(17px,1.8vw,23px)!important;
+ }
+}
+@media(max-width:760px){
+ #practice #pstudy .practice-learning-layout{
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto auto!important;
+  gap:14px!important;
+ }
+ #practice #pstudy .scene-column{grid-column:1!important;grid-row:1!important;width:100%!important}
+ #practice #pstudy .practice-poem{
+  grid-column:1!important;grid-row:2!important;
+  width:100%!important;height:auto!important;
+ }
+ #practice #pstudy .practice-verses{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;
+ }
+ #practice #pstudy .verse-block{
+  height:clamp(230px,39vh,330px)!important;
+  padding:8px 4px!important;
+ }
+ #practice #pstudy .verse-block h3{
+  height:clamp(170px,28vh,240px)!important;
+  font-size:clamp(16px,3.5vw,22px)!important;
+ }
+ #practice #pstudy .scene-art{height:clamp(140px,25vh,230px)!important;flex:none!important}
+ #practice #pstudy .practice-actions{grid-column:1!important;grid-row:auto!important}
+}
+@media(max-height:700px) and (min-width:761px){
+ #practice #pstudy .practice-meaning{max-height:90px!important}
+ #practice #pstudy .scene-art{height:25vh!important}
+ #practice #pstudy .verse-block h3{
+  height:clamp(210px,38vh,300px)!important;
+  font-size:clamp(17px,2.2vh,23px)!important;
+ }
+}
+
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="crest">歌</div><div><h1>百人一首記憶アプリ</h1><small>聞いて、見て、思い出して、身につける。</small></div></div><div class="version">OFFLINE LEARNING · v1.0.15</div></header>
+<header><div class="brand"><div class="crest">歌</div><div><h1>百人一首記憶アプリ</h1><small>聞いて、見て、思い出して、身につける。</small></div></div><div class="version">OFFLINE LEARNING · v1.0.16</div></header>
 <main>
 <section id="home">
 <div class="hero"><div class="eyebrow">HYAKUNIN ISSHU · LEARNING JOURNEY</div><h2>百首の物語を、あなたの記憶に。</h2><p>毎日の少しずつの学習で、百人一首を楽しみながら覚えよう。</p><div class="progressline"><span id="homebar"></span></div><div class="stats"><span id="masterstat">習得 0 / 100首</span><span id="recordstat">チャレンジ記録 0回</span></div></div>
@@ -582,7 +670,7 @@ function fitKarutaGrid(){
  const cellW=(box.clientWidth-gap*(cols-1))/cols;
  const cellH=(box.clientHeight-gap*(rows-1))/rows;
  const cardH=cellH;
- const fontSize=Math.max(6,Math.min(16,cellW*.28,cardH*.12));
+ const fontSize=Math.max(window.innerWidth<=760?7:9,Math.min(18,cellW*.34,cardH*.16));
  cards.forEach(card=>{
   card.style.width='100%';
   card.style.height=cardH+'px';
