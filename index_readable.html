@@ -4,7 +4,7 @@
     <meta charset="utf-8"/>
     <meta content="width=device-width,initial-scale=1" name="viewport"/>
     <title>
-      百人一首記憶アプリ v1.0.21
+      百人一首記憶アプリ v1.0.22
     </title>
     <style>
       :root
@@ -4204,6 +4204,241 @@
   }
 </style>
 
+<style id="v1022-layout-corrections">
+  /* v1.0.22: center card text; keep explicit wrapped lines at the top. */
+  .game-active #gplay .game-card
+  {
+    justify-content:center!important;
+    align-items:center!important;
+    text-align:center!important;
+  }
+  .game-active #gplay .game-card.is-multiline
+  {
+    justify-content:flex-start!important;
+    align-items:center!important;
+  }
+
+  /* 練習画面のUI全体を少し上へ移動する。 */
+  #practice>.panel
+  {
+    transform:translateY(-14px)!important;
+  }
+
+  /* 百首データ詳細：左右2カラムの高さと幅を統一して整列する。 */
+  #poem-detail
+  {
+    display:block!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    padding:8px 0 0!important;
+    overflow:hidden!important;
+  }
+  #poem-detail>.row
+  {
+    min-height:34px!important;
+    margin:0 0 6px!important;
+    align-items:center!important;
+  }
+  #poem-detail>h3
+  {
+    margin:4px 0 10px!important;
+    line-height:1.35!important;
+  }
+  #poem-detail .detail-layout
+  {
+    display:grid!important;
+    grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;
+    grid-template-rows:minmax(0,1fr)!important;
+    align-items:stretch!important;
+    gap:clamp(12px,1.5vw,20px)!important;
+    width:100%!important;
+    height:clamp(270px,38vh,340px)!important;
+    min-height:270px!important;
+    max-height:340px!important;
+    margin:0!important;
+    overflow:hidden!important;
+  }
+  #poem-detail .detail-scene-column
+  {
+    display:grid!important;
+    grid-template-rows:minmax(74px,auto) minmax(0,1fr)!important;
+    align-content:stretch!important;
+    align-items:stretch!important;
+    gap:8px!important;
+    width:100%!important;
+    height:100%!important;
+    min-width:0!important;
+    min-height:0!important;
+    overflow:hidden!important;
+  }
+  #poem-detail .detail-meaning
+  {
+    width:100%!important;
+    min-width:0!important;
+    min-height:74px!important;
+    max-height:120px!important;
+    padding:10px 14px!important;
+    margin:0!important;
+    overflow:auto!important;
+    font-size:clamp(13px,1vw,15px)!important;
+    line-height:1.55!important;
+  }
+  #poem-detail .detail-scene
+  {
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    min-width:0!important;
+    min-height:0!important;
+    max-width:100%!important;
+    max-height:100%!important;
+    margin:0!important;
+    object-fit:contain!important;
+    object-position:center!important;
+  }
+  #poem-detail .detail-verses
+  {
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-template-rows:minmax(0,1fr)!important;
+    align-items:stretch!important;
+    justify-content:stretch!important;
+    gap:clamp(8px,1vw,14px)!important;
+    width:100%!important;
+    height:100%!important;
+    min-width:0!important;
+    min-height:0!important;
+    overflow:hidden!important;
+  }
+  #poem-detail .detail-verse
+  {
+    display:grid!important;
+    grid-template-columns:22px minmax(0,1fr)!important;
+    grid-template-rows:26px minmax(0,1fr)!important;
+    align-items:center!important;
+    justify-items:center!important;
+    width:100%!important;
+    height:100%!important;
+    min-width:0!important;
+    min-height:0!important;
+    max-height:none!important;
+    padding:7px 5px!important;
+    overflow:hidden!important;
+  }
+  #poem-detail .detail-verse>b
+  {
+    grid-column:1/-1!important;
+    grid-row:1!important;
+    align-self:center!important;
+    margin:0!important;
+    white-space:nowrap!important;
+  }
+  #poem-detail .detail-verse p
+  {
+    grid-column:2!important;
+    grid-row:2!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:auto!important;
+    height:100%!important;
+    min-height:0!important;
+    max-height:100%!important;
+    margin:0!important;
+    padding:0!important;
+    writing-mode:vertical-rl!important;
+    text-orientation:mixed!important;
+    font-size:clamp(15px,1.25vw,19px)!important;
+    line-height:1.55!important;
+    text-align:center!important;
+    word-break:keep-all!important;
+    overflow-wrap:normal!important;
+  }
+  #poem-detail .detail-reading
+  {
+    grid-column:1!important;
+    grid-row:2!important;
+    align-self:center!important;
+    justify-self:center!important;
+    margin:0!important;
+    writing-mode:vertical-rl!important;
+    text-orientation:mixed!important;
+    font-size:clamp(10px,.85vw,12px)!important;
+    line-height:1.45!important;
+    white-space:nowrap!important;
+  }
+  #poem-detail>.notice
+  {
+    margin:8px 0 6px!important;
+    padding:7px 12px!important;
+    line-height:1.4!important;
+  }
+  #poem-detail>.toolbar
+  {
+    justify-content:center!important;
+    margin:6px 0!important;
+  }
+  #poem-detail .detail-nav
+  {
+    display:flex!important;
+    justify-content:center!important;
+    gap:10px!important;
+    margin:6px 0 0!important;
+  }
+  @media(max-width:760px)
+  {
+    #practice>.panel
+    {
+      transform:translateY(-8px)!important;
+    }
+    #poem-detail
+    {
+      overflow:visible!important;
+    }
+    #poem-detail .detail-layout
+    {
+      grid-template-columns:minmax(0,1fr)!important;
+      grid-template-rows:auto auto!important;
+      height:auto!important;
+      min-height:0!important;
+      max-height:none!important;
+      overflow:visible!important;
+    }
+    #poem-detail .detail-scene-column
+    {
+      grid-template-rows:auto auto!important;
+      height:auto!important;
+      overflow:visible!important;
+    }
+    #poem-detail .detail-meaning
+    {
+      min-height:0!important;
+      max-height:110px!important;
+    }
+    #poem-detail .detail-scene
+    {
+      width:min(100%,300px)!important;
+      height:auto!important;
+      aspect-ratio:4/3!important;
+      min-height:0!important;
+      max-height:none!important;
+      margin:0 auto!important;
+    }
+    #poem-detail .detail-verses
+    {
+      height:260px!important;
+      min-height:260px!important;
+      max-height:260px!important;
+    }
+    #poem-detail .detail-verse
+    {
+      min-height:0!important;
+      height:100%!important;
+    }
+  }
+</style>
+
 </head>
 <body>
   <header>
@@ -5408,6 +5643,7 @@
       const configuredChars=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--karuta-card-line-chars'),10);
       const charsPerLine=Number.isFinite(configuredChars)&&configuredChars>0?configuredChars:5;
       const characters=Array.from(sourceText);
+      if(characters.length>charsPerLine)card.classList.add('is-multiline');
       for(let index=0;index<characters.length;index+=charsPerLine){
         if(index)card.appendChild(document.createElement('br'));
         card.appendChild(document.createTextNode(characters.slice(index,index+charsPerLine).join('')));
@@ -5598,7 +5834,7 @@
       document.getElementById('dlist').classList.add('hidden');
       el.innerHTML=`<div class="row between"><span class="pill">第${x.n}首 · 第${x.group}グループ</span><button class="secondary" onclick="backToPoemList()">一覧に戻る</button></div><h3 style="text-align:center;font-family:serif">${x.author}</h3><div class="detail-layout"><div class="detail-scene-column"><div class="detail-meaning"><b>歌の意味</b><br>${x.meaning}</div><img class="detail-scene" src="${x.image}" alt="第${x.n}首の情景"></div><div class="detail-verses"><div class="detail-verse"><b>上の句</b><p>${x.kami}</p><div class="detail-reading">${x.kread}</div></div><div class="detail-verse"><b>下の句</b><p>${x.shimo}</p><div class="detail-reading">${x.sread}</div></div></div></div><div class="notice">学習状況：${state.status[n]||'未学習'}　正答数：${state.correct[n]||0} / ${state.attempts[n]||0}</div><div class="toolbar" style="justify-content:center"><button onclick="speak('${x.kread}、${x.sread}')">読み上げ</button></div><div class="detail-nav"><button class="secondary" onclick="showDetail(${Math.max(1,n-1)})" ${n===1?'disabled':''}>前の句</button><button onclick="showDetail(${Math.min(100,n+1)})" ${n===100?'disabled':''}>次の句</button></div>`;
       el.classList.remove('hidden');
-      el.scrollIntoView({behavior:'smooth',block:'start'})
+      // 詳細画面を開いたときにページ全体が自動スクロールしないようにする。
     }
     function backToPoemList(){
       document.getElementById('poem-detail').classList.add('hidden');
