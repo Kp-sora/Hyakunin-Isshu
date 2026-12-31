@@ -4012,23 +4012,23 @@
     --practice-verse-gap: 75px;
 
     /* 画像表示枠の横幅 */
-    --practice-image-width: 480px;
+    --practice-image-width: 460px;
 
     /* 画像表示枠の高さ */
-    --practice-image-height: 360px;
+    --practice-image-height: 345px;
 
     /* 意味の枠の横幅 */
-    --practice-meaning-width: 100%;
+    --practice-meaning-width: 70%;
 
     /* 意味の枠の高さ（最小・最大） */
-    --practice-meaning-min-height: 80px;
-    --practice-meaning-max-height: 180px;
+    --practice-meaning-min-height: 60px;
+    --practice-meaning-max-height: 150px;
 
     /* 意味の枠の内側余白 */
     --practice-meaning-padding: 16px 22px;
 
     /* 意味の枠の位置（横方向・縦方向の移動量） */
-    --practice-meaning-offset-x: 0px;
+    --practice-meaning-offset-x: 145px;
     --practice-meaning-offset-y: 0px;
 
     /* 左側（意味・画像）の横幅比率 */
@@ -4042,7 +4042,7 @@
   :root
   {
     /* 札に表示する文字の大きさ */
-    --karuta-card-font-size: 12px;
+    --karuta-card-font-size: 20px;
 
     /* 札の文字を改行する文字数（1行あたり） */
     --karuta-card-line-chars: 5;
@@ -4125,16 +4125,15 @@
     max-width: none !important;
   }
 
-  /* ゲーム画面の札：ひらがなを上寄せで表示し、濃い緑の枠線にする */
+  /* ゲーム画面の札：文字を上から表示し、濃い緑の枠線にする */
   .game-active #gplay .game-card
   {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
+    display: block !important;
+    box-sizing: border-box !important;
     padding: 10px 8px !important;
-    gap: 0 !important;
     text-align: center !important;
+    vertical-align: top !important;
+    line-height: 1.35 !important;
     white-space: normal !important;
     border: 2px solid #174b35 !important;
     font-size: var(--karuta-card-font-size) !important;
@@ -5356,7 +5355,7 @@
       gCardMap.clear();
       [...deck].sort(()=>Math.random()-.5).forEach(poem=>{
       const card=document.createElement('button');card.type='button';card.className='game-card';card.dataset.poem=poem.n;
-      const sourceText=String(poem.sread||'').replace(/[\s　]+/gu,'').trim();
+      const sourceText=String(poem.sread||'').normalize('NFKC').replace(/[ァ-ヶ]/gu,char=>String.fromCharCode(char.charCodeAt(0)-0x60)).replace(/\s/gu,'').replace(/　/gu,'').trim();
       const configuredChars=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--karuta-card-line-chars'),10);
       const charsPerLine=Number.isFinite(configuredChars)&&configuredChars>0?configuredChars:5;
       const characters=Array.from(sourceText);
