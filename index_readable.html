@@ -4,7 +4,7 @@
     <meta charset="utf-8"/>
     <meta content="width=device-width,initial-scale=1" name="viewport"/>
     <title>
-      百人一首記憶アプリ v1.0.20
+      百人一首記憶アプリ v1.0.21
     </title>
     <style>
       :root
@@ -4018,7 +4018,7 @@
     --practice-image-height: 345px;
 
     /* 意味の枠の横幅 */
-    --practice-meaning-width: 70%;
+    --practice-meaning-width: 60%;
 
     /* 意味の枠の高さ（最小・最大） */
     --practice-meaning-min-height: 60px;
@@ -4028,15 +4028,15 @@
     --practice-meaning-padding: 16px 22px;
 
     /* 意味の枠の位置（横方向・縦方向の移動量） */
-    --practice-meaning-offset-x: 145px;
+    --practice-meaning-offset-x: 190px;
     --practice-meaning-offset-y: 0px;
 
     /* 左側（意味・画像）全体の位置。右・下を正の値で指定 */
-    --practice-scene-offset-x: 0px;
-    --practice-scene-offset-y: 0px;
+    --practice-scene-offset-x: 125px;
+    --practice-scene-offset-y: 50px;
 
     /* 右側（上の句・下の句）全体の位置。左・上を負の値で指定 */
-    --practice-verse-group-offset-x: 0px;
+    --practice-verse-group-offset-x: -125px;
     --practice-verse-group-offset-y: 0px;
 
     /* 左側（意味・画像）の横幅比率 */
@@ -4050,7 +4050,7 @@
   :root
   {
     /* 札に表示する文字の大きさ */
-    --karuta-card-font-size: 20px;
+    --karuta-card-font-size: 18px;
 
     /* 札の文字を改行する文字数（1行あたり） */
     --karuta-card-line-chars: 5;
@@ -4145,13 +4145,24 @@
     max-width: none !important;
   }
 
+  /* 読み仮名と意味の文字サイズ */
+  #practice #pstudy .verse-block .reading
+  {
+    font-size: clamp(14px, 1.1vw, 17px) !important;
+  }
+
+  #practice #pstudy .practice-meaning
+  {
+    font-size: 17px !important;
+  }
+
   /* ゲーム画面の札：文字を中央に配置し、枠からはみ出しても描画する */
   .game-active #gplay .game-card
   {
     display: flex !important;
-    flex-direction: column !important;
+    flex-direction: row !important;
     align-items: center !important;
-    justify-content: center !important;
+    justify-content: flex-start !important;
     box-sizing: border-box !important;
     padding: 10px 8px !important;
     text-align: center !important;
