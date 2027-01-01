@@ -4,7 +4,7 @@
     <meta charset="utf-8"/>
     <meta content="width=device-width,initial-scale=1" name="viewport"/>
     <title>
-      百人一首記憶アプリ v1.0.27
+      百人一首記憶アプリ v1.0.28
     </title>
     <style>
       :root
@@ -4466,7 +4466,7 @@
     </div>
     <div class="header-tools">
       <button class="secondary" type="button" onclick="resetPageZoom()">表示倍率を100%に戻す</button>
-      <div class="version">OFFLINE LEARNING · v1.0.27</div>
+      <div class="version">OFFLINE LEARNING · v1.0.28</div>
     </div>
   </header>
   <main>
@@ -5369,7 +5369,9 @@
       document.getElementById('pcount').textContent=`第${x.group}グループ`;
       document.getElementById('ppos').textContent=`${pIndex+1} / ${pDeck.length}首`;
       document.getElementById('prev-poem').disabled=pIndex===0;
-      document.getElementById('next-poem').disabled=pIndex>=pDeck.length-1;
+      const isLastPoem=pIndex>=pDeck.length-1;
+      document.getElementById('next-poem').disabled=false;
+      document.getElementById('next-poem').textContent=isLastPoem?'次に進む':'次の歌へ';
       document.getElementById('pnum').textContent=`第 ${x.n} 首`;
       document.getElementById('pkami').textContent=x.kami;
       document.getElementById('pshimo').textContent=x.shimo;
@@ -5399,7 +5401,10 @@
     }
     // 次の歌へ進む。最後の歌を超えないようにする。
     function nextPractice(){
-      if(pIndex>=pDeck.length-1)return;
+      if(pIndex>=pDeck.length-1){
+        startPQuiz();
+        return
+      }
       pIndex++;
       showPractice()
     }
