@@ -4,7 +4,7 @@
     <meta charset="utf-8"/>
     <meta content="width=device-width,initial-scale=1" name="viewport"/>
     <title>
-      百人一首記憶アプリ v1.0.24
+      百人一首記憶アプリ v1.0.25
     </title>
     <style>
       :root
@@ -4317,6 +4317,89 @@
   }
 </style>
 
+
+<style id="v1-0-25-layout-adjustments">
+  /* ゲーム：カード内の文字を中央位置からわずかに下げる。 */
+  .game-active #gplay .game-card .game-card-text
+  {
+    transform:translateY(2px)!important;
+  }
+
+  /* 百首詳細：練習画面と同じ左右比率・余白感に近づける。 */
+  #poem-detail .detail-layout
+  {
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    gap:clamp(12px,2vw,24px)!important;
+    align-items:stretch!important;
+  }
+  #poem-detail .detail-scene-column
+  {
+    min-width:0!important;
+    width:100%!important;
+  }
+  #poem-detail .detail-meaning
+  {
+    width:100%!important;
+    box-sizing:border-box!important;
+  }
+  #poem-detail .detail-scene
+  {
+    width:min(100%,var(--practice-image-width,420px))!important;
+    height:clamp(220px,38vw,390px)!important;
+    min-height:220px!important;
+    max-height:390px!important;
+    object-fit:cover!important;
+    margin:0 auto!important;
+  }
+  #poem-detail .detail-verses
+  {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:clamp(8px,1vw,14px)!important;
+    width:100%!important;
+    min-width:0!important;
+  }
+  #poem-detail .detail-verse
+  {
+    min-width:0!important;
+    min-height:390px!important;
+    box-sizing:border-box!important;
+  }
+  #poem-detail .detail-verse p
+  {
+    height:330px!important;
+    min-height:0!important;
+  }
+  @media(max-width:760px)
+  {
+    #poem-detail .detail-layout
+    {
+      grid-template-columns:minmax(0,1fr)!important;
+    }
+    #poem-detail .detail-scene
+    {
+      width:min(100%,420px)!important;
+      height:clamp(190px,42vw,280px)!important;
+      min-height:190px!important;
+      max-height:280px!important;
+    }
+    #poem-detail .detail-verse
+    {
+      min-height:300px!important;
+    }
+    #poem-detail .detail-verse p
+    {
+      height:245px!important;
+    }
+  }
+  @media(max-width:420px)
+  {
+    #poem-detail .detail-verses
+    {
+      grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    }
+  }
+</style>
+
 </head>
 <body>
   <header>
@@ -4334,7 +4417,7 @@
       </div>
     </div>
     <div class="version">
-      OFFLINE LEARNING · v1.0.24
+      OFFLINE LEARNING · v1.0.25
     </div>
   </header>
   <main>
