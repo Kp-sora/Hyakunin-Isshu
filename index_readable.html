@@ -4,7 +4,7 @@
     <meta charset="utf-8"/>
     <meta content="width=device-width,initial-scale=1" name="viewport"/>
     <title>
-      百人一首記憶アプリ v1.0.23
+      百人一首記憶アプリ v1.0.24
     </title>
     <style>
       :root
@@ -4267,6 +4267,56 @@
   }
 </style>
 
+
+<style id="v1-0-24-layout-stability">
+  /* チャレンジ：4択を画面幅にかかわらず横一列に配置する。 */
+  #challenge .challenge-answer .choices
+  {
+    display:grid!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    gap:10px!important;
+    width:100%;
+  }
+  #challenge .challenge-answer .choice
+  {
+    box-sizing:border-box;
+    min-width:0;
+    width:100%;
+    overflow-wrap:anywhere;
+  }
+
+  /* ゲーム：文字ボックスの中心をカードの中心に合わせる。 */
+  .game-active #gplay .game-card
+  {
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    box-sizing:border-box!important;
+    padding:0!important;
+    text-align:center!important;
+  }
+  .game-active #gplay .game-card .game-card-text
+  {
+    display:block!important;
+    position:relative;
+    margin:0!important;
+    padding:0!important;
+    text-align:center!important;
+    line-height:1.2!important;
+    white-space:nowrap!important;
+  }
+
+  /* 練習画面の文字は画面幅に応じて拡大縮小させず、基準サイズを保つ。 */
+  #practice #pstudy .verse-block .reading
+  {
+    font-size:16px!important;
+  }
+  #practice #pstudy .practice-meaning
+  {
+    font-size:17px!important;
+  }
+</style>
+
 </head>
 <body>
   <header>
@@ -4284,7 +4334,7 @@
       </div>
     </div>
     <div class="version">
-      OFFLINE LEARNING · v1.0.23
+      OFFLINE LEARNING · v1.0.24
     </div>
   </header>
   <main>
@@ -5495,7 +5545,7 @@
       // 100枚では横20列×縦5行。10枚単位などの場合も盤面内に収める。
       const cols=Math.min(20,n);
       const rows=Math.ceil(n/cols);
-      const gap=Math.max(2,Math.min(5,Math.round(window.innerWidth*.003)));
+      const gap=4;
       box.style.gap=gap+'px';
       box.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;
       box.style.gridTemplateRows=`repeat(${rows},minmax(0,1fr))`;
@@ -5509,7 +5559,7 @@
       const cellW=(box.clientWidth-gap*(cols-1))/cols;
       const cellH=(box.clientHeight-gap*(rows-1))/rows;
       const cardH=cellH;
-      const fontSize=Math.max(window.innerWidth<=760?8:10,Math.min(20,cellW*.40,cardH*.19));
+      const fontSize=Math.max(8,Math.min(20,cellW*.40,cardH*.19));
       cards.forEach(card=>{
       card.style.width='100%';
       card.style.height=cardH+'px';
