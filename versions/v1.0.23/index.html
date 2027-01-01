@@ -4206,97 +4206,63 @@
 
 
 <style id="v1-0-23-layout-fixes">
-  /* ゲーム：札の改行はJavaScriptで挿入したbrだけに限定する。 */
-  .game-active #gplay .game-card
-  {
-    white-space:nowrap;
-  }
+  /* ゲーム：自動折り返しを止め、指定文字数で挿入したbrだけで改行する。 */
   .game-active #gplay .game-card .game-card-text
   {
     display:block;
-    white-space:nowrap;
+    white-space:nowrap!important;
     writing-mode:inherit;
     text-orientation:inherit;
   }
   .game-active #gplay .game-card:not(.is-multiline)
   {
-    justify-content:center;
+    justify-content:center!important;
   }
   .game-active #gplay .game-card.is-multiline
   {
-    justify-content:flex-start;
+    justify-content:flex-start!important;
   }
 
-  /* 練習：パネル全体を少しだけ上へ移動。内部の配置は変更しない。 */
+  /* 練習：パネル全体を移動し、内部の相対配置は変えない。 */
   #practice > .panel
   {
-    transform:translateY(-10px);
+    transform:translateY(-10px)!important;
   }
 
-  /* データ詳細：左に意味・画像、右に上の句・下の句を配置する。
-     高さ固定やoverflow:hiddenによる内容の切り取りは行わない。 */
+  /* データ詳細：既存の意味・画像／句の左右配置を保ち、句カードを列幅に合わせる。
+     詳細全体の高さ固定やoverflow:hiddenは追加しない。 */
   #poem-detail .detail-layout
   {
-    grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
-    align-items:stretch;
-    gap:clamp(12px,1.8vw,22px);
+    min-width:0;
   }
   #poem-detail .detail-scene-column
   {
     min-width:0;
   }
-  #poem-detail .detail-scene
-  {
-    width:100%;
-    max-width:100%;
-    height:clamp(150px,24vh,220px);
-    min-height:0;
-    max-height:none;
-    flex:0 1 auto;
-    object-fit:contain;
-  }
   #poem-detail .detail-verses
   {
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:clamp(8px,1vw,14px);
-    min-width:0;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
     width:100%;
+    min-width:0;
   }
   #poem-detail .detail-verse
   {
     min-width:0;
-  }
-  #poem-detail .detail-verse p
-  {
-    height:auto;
-    min-height:220px;
-    max-height:none;
   }
 
   @media(max-width:760px)
   {
     #practice > .panel
     {
-      transform:translateY(-6px);
+      transform:translateY(-6px)!important;
     }
     #poem-detail .detail-layout
     {
-      grid-template-columns:minmax(0,1fr);
-    }
-    #poem-detail .detail-scene
-    {
-      height:165px;
-      min-height:0;
-      max-height:none;
+      grid-template-columns:minmax(0,1fr)!important;
     }
     #poem-detail .detail-verses
     {
-      grid-template-columns:repeat(2,minmax(0,1fr));
-    }
-    #poem-detail .detail-verse p
-    {
-      min-height:210px;
+      grid-template-columns:repeat(2,minmax(0,1fr))!important;
     }
   }
 </style>
