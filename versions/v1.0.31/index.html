@@ -5404,7 +5404,7 @@
         return
       }
       const parts=String(text).split('、').map(v=>v.trim()).filter(Boolean);
-      speakSequence(parts.length?parts:[String(text)],'normal',80)
+      speakSequence(parts.length?parts:[String(text)],'normal',50)
     }
     // 和歌本文を上の句3節・下の句2節に分け、各節をひとまとまりで読む。
     function speakPoem(kread,sread,poemNo){
@@ -5454,12 +5454,12 @@
       document.getElementById('pshimo').style.display='block';
       document.getElementById('psread').style.display='block';
       if(practiceSpeakTimer)clearTimeout(practiceSpeakTimer);
-      practiceSpeakTimer=setTimeout(()=>{practiceSpeakTimer=null;speakPoem(x.kread,x.sread)},250)
+      practiceSpeakTimer=setTimeout(()=>{practiceSpeakTimer=null;speakPoem(x.kread,x.sread,x.n)},250)
     }
     // 現在表示中の歌を音声で読み上げる。
     function speakCurrent(){
       let x=pDeck[pIndex];
-      speak(x.kread+'、'+x.sread)
+      speakPoem(x.kread,x.sread,x.n)
     }
     // 下の句と読み仮名を表示／非表示に切り替える。
     function toggleAnswer(){
@@ -5916,7 +5916,7 @@
       let x=poems[n-1],el=document.getElementById('poem-detail');
       document.getElementById('dfilters').classList.add('hidden');
       document.getElementById('dlist').classList.add('hidden');
-      el.innerHTML=`<div class="row between"><span class="pill">第${x.n}首 · 第${x.group}グループ</span><button class="secondary" onclick="backToPoemList()">一覧に戻る</button></div><h3 style="text-align:center;font-family:serif">${x.author}</h3><div class="detail-layout"><div class="detail-scene-column"><div class="detail-meaning"><b>歌の意味</b><br>${x.meaning}</div><img class="detail-scene" src="${x.image}" alt="第${x.n}首の情景"></div><div class="detail-verses"><div class="detail-verse"><b>上の句</b><p>${x.kami}</p><div class="detail-reading">${x.kread}</div></div><div class="detail-verse"><b>下の句</b><p>${x.shimo}</p><div class="detail-reading">${x.sread}</div></div></div></div><div class="notice">学習状況：${state.status[n]||'未学習'}　正答数：${state.correct[n]||0} / ${state.attempts[n]||0}</div><div class="toolbar" style="justify-content:center"><button onclick="speak('${x.kread}、${x.sread}')">読み上げ</button></div><div class="detail-nav"><button class="secondary" onclick="showDetail(${Math.max(1,n-1)})" ${n===1?'disabled':''}>前の句</button><button onclick="showDetail(${Math.min(100,n+1)})" ${n===100?'disabled':''}>次の句</button></div>`;
+      el.innerHTML=`<div class="row between"><span class="pill">第${x.n}首 · 第${x.group}グループ</span><button class="secondary" onclick="backToPoemList()">一覧に戻る</button></div><h3 style="text-align:center;font-family:serif">${x.author}</h3><div class="detail-layout"><div class="detail-scene-column"><div class="detail-meaning"><b>歌の意味</b><br>${x.meaning}</div><img class="detail-scene" src="${x.image}" alt="第${x.n}首の情景"></div><div class="detail-verses"><div class="detail-verse"><b>上の句</b><p>${x.kami}</p><div class="detail-reading">${x.kread}</div></div><div class="detail-verse"><b>下の句</b><p>${x.shimo}</p><div class="detail-reading">${x.sread}</div></div></div></div><div class="notice">学習状況：${state.status[n]||'未学習'}　正答数：${state.correct[n]||0} / ${state.attempts[n]||0}</div><div class="toolbar" style="justify-content:center"><button onclick="speakPoem('${x.kread}','${x.sread}',${x.n})">読み上げ</button></div><div class="detail-nav"><button class="secondary" onclick="showDetail(${Math.max(1,n-1)})" ${n===1?'disabled':''}>前の句</button><button onclick="showDetail(${Math.min(100,n+1)})" ${n===100?'disabled':''}>次の句</button></div>`;
       el.classList.remove('hidden');
     }
     function backToPoemList(){
