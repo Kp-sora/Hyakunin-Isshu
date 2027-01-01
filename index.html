@@ -4,7 +4,7 @@
     <meta charset="utf-8"/>
     <meta content="width=device-width,initial-scale=1" name="viewport"/>
     <title>
-      百人一首記憶アプリ v1.0.30
+      百人一首記憶アプリ v1.0.31
     </title>
     <style>
       :root
@@ -4466,7 +4466,7 @@
     </div>
     <div class="header-tools">
       <button class="secondary" type="button" onclick="resetPageZoom()">表示倍率を100%に戻す</button>
-      <div class="version">OFFLINE LEARNING · v1.0.30</div>
+      <div class="version">OFFLINE LEARNING · v1.0.31</div>
     </div>
   </header>
   <main>
@@ -5304,17 +5304,21 @@
       };
       return [...voices].sort((a,b)=>score(b)-score(a))[0]||null;
     }
-    function makePoemUtterance(text,mode='normal'){
+    function makePoemUtterance(text){
       const u=new SpeechSynthesisUtterance(text);
       u.lang='ja-JP';
-      u.rate=mode==='game'?.88:.82;
-      u.pitch=mode==='game'?1.02:.90;
+      u.rate=.82;
+      u.pitch=.90;
       u.volume=1;
-      const voice=japaneseVoice(mode);
+      const voice=japaneseVoice('normal');
       if(voice)u.voice=voice;
       return u;
     }
-    // 小書き仮名を直前の仮名と同じ一拍として数え、和歌の五・七・五／七・七で区切る。
+    // 小書き仮名を直前の仮名と同じ一拍として数え、標準の句切れで分割する。
+    // 標準拍数と実際の読みのまとまりが異なる歌は poemReadingCuts に個別指定する。
+    const poemReadingCuts={
+      21:{lower:[8,8]}
+    };
     function splitMora(text,counts){
       const chars=Array.from(String(text||'').replace(/[\\s　、。，．・「」『』]/g,''));
       const small='ゃゅょぁぃぅぇぉゎャュョァィゥェォヮヵヶ';
@@ -5349,9 +5353,12 @@
         clearTimeout(audioTimeout);
         audioTimeout=null
       }
-      if('speechSynthesis' in window)speechSynthesis.cancel()
+      if('speechSynthesis' in window){
+        speechSynthesis.cancel();
+        try{speechSynthesis.resume()}catch(e){}
+      }
     }
-    function speakSequence(parts,mode='normal',pause=300,onFinished){
+    function speakSequence(parts,mode='normal',pause=50,onFinished){
       if(!('speechSynthesis'in window)){
         if(typeof onFinished==='function')onFinished();
         return
@@ -5359,27 +5366,37 @@
       stopPracticeAudio();
       const token=audioToken;
       const queue=parts.filter(Boolean).map(lengthenEnding);
-      let index=0;
+      let index=0,finished=false;
+      const finish=()=>{
+        if(finished||token!==audioToken)return;
+        finished=true;
+        if(typeof onFinished==='function')onFinished()
+      };
       const next=()=>{
-        if(token!==audioToken||index>=queue.length){
-          if(index>=queue.length&&typeof onFinished==='function')onFinished();
-          return
-        }
-        const utterance=makePoemUtterance(queue[index++],mode);
+        if(token!==audioToken)return;
+        if(index>=queue.length){finish();return}
+        const utterance=makePoemUtterance(queue[index++]);
         let advanced=false;
         const advance=()=>{
           if(advanced)return;
           advanced=true;
           if(token!==audioToken)return;
           if(index<queue.length){
-            audioTimeout=setTimeout(()=>{audioTimeout=null;next()},pause)
-          }else if(typeof onFinished==='function')onFinished()
+            audioTimeout=setTimeout(()=>{
+              audioTimeout=null;
+              if(token===audioToken)next()
+            },pause)
+          }else finish()
         };
         utterance.onend=advance;
         utterance.onerror=advance;
         speechSynthesis.speak(utterance)
       };
-      next()
+      // cancel直後のキュー残留を避け、前回のイベントが新しい再生に干渉しないようにする。
+      practiceSpeakTimer=setTimeout(()=>{
+        practiceSpeakTimer=null;
+        if(token===audioToken)next()
+      },80)
     }
     function speak(text){
       if(!('speechSynthesis'in window)){
@@ -5387,13 +5404,14 @@
         return
       }
       const parts=String(text).split('、').map(v=>v.trim()).filter(Boolean);
-      speakSequence(parts.length?parts:[String(text)],'normal',80)
+      speakSequence(parts.length?parts:[String(text)],'normal',50)
     }
-    // 和歌本文の読みを五・七・五／七・七に分け、句末に余韻を付けて読む。
-    function speakPoem(kread,sread){
+    // 和歌本文を上の句3節・下の句2節に分け、各節をひとまとまりで読む。
+    function speakPoem(kread,sread,poemNo){
       const upper=splitMora(kread,[5,7,5]);
-      const lower=splitMora(sread,[7,7]);
-      speakSequence([...upper,...lower],'normal',80)
+      const lowerCounts=poemReadingCuts[poemNo]?.lower||[7,7];
+      const lower=splitMora(sread,lowerCounts);
+      speakSequence([...upper,...lower],'normal',50)
     }
     // 選択されたグループの百人一首を練習用デッキにし、最初の歌を表示する。
     // 練習開始：選択したグループの歌を準備し、学習画面へ切り替える。
@@ -5436,12 +5454,12 @@
       document.getElementById('pshimo').style.display='block';
       document.getElementById('psread').style.display='block';
       if(practiceSpeakTimer)clearTimeout(practiceSpeakTimer);
-      practiceSpeakTimer=setTimeout(()=>{practiceSpeakTimer=null;speakPoem(x.kread,x.sread)},250)
+      practiceSpeakTimer=setTimeout(()=>{practiceSpeakTimer=null;speakPoem(x.kread,x.sread,x.n)},250)
     }
     // 現在表示中の歌を音声で読み上げる。
     function speakCurrent(){
       let x=pDeck[pIndex];
-      speak(x.kread+'、'+x.sread)
+      speakPoem(x.kread,x.sread,x.n)
     }
     // 下の句と読み仮名を表示／非表示に切り替える。
     function toggleAnswer(){
@@ -5667,8 +5685,8 @@
         return
       }
       const upper=splitMora(gCurrent.kread,[5,7,5]);
-      // ゲームは競技かるた風のテンポを意識し、句ごとに区切って読み上げる。
-      speakSequence(upper,'game',120,onFinished)
+      // ゲームも通常と同じ声・速度・音程で、句間50msとして読む。
+      speakSequence(upper,'normal',50,onFinished)
     }
     function startGame(){
       if(gCpuTimer){
@@ -5898,7 +5916,7 @@
       let x=poems[n-1],el=document.getElementById('poem-detail');
       document.getElementById('dfilters').classList.add('hidden');
       document.getElementById('dlist').classList.add('hidden');
-      el.innerHTML=`<div class="row between"><span class="pill">第${x.n}首 · 第${x.group}グループ</span><button class="secondary" onclick="backToPoemList()">一覧に戻る</button></div><h3 style="text-align:center;font-family:serif">${x.author}</h3><div class="detail-layout"><div class="detail-scene-column"><div class="detail-meaning"><b>歌の意味</b><br>${x.meaning}</div><img class="detail-scene" src="${x.image}" alt="第${x.n}首の情景"></div><div class="detail-verses"><div class="detail-verse"><b>上の句</b><p>${x.kami}</p><div class="detail-reading">${x.kread}</div></div><div class="detail-verse"><b>下の句</b><p>${x.shimo}</p><div class="detail-reading">${x.sread}</div></div></div></div><div class="notice">学習状況：${state.status[n]||'未学習'}　正答数：${state.correct[n]||0} / ${state.attempts[n]||0}</div><div class="toolbar" style="justify-content:center"><button onclick="speak('${x.kread}、${x.sread}')">読み上げ</button></div><div class="detail-nav"><button class="secondary" onclick="showDetail(${Math.max(1,n-1)})" ${n===1?'disabled':''}>前の句</button><button onclick="showDetail(${Math.min(100,n+1)})" ${n===100?'disabled':''}>次の句</button></div>`;
+      el.innerHTML=`<div class="row between"><span class="pill">第${x.n}首 · 第${x.group}グループ</span><button class="secondary" onclick="backToPoemList()">一覧に戻る</button></div><h3 style="text-align:center;font-family:serif">${x.author}</h3><div class="detail-layout"><div class="detail-scene-column"><div class="detail-meaning"><b>歌の意味</b><br>${x.meaning}</div><img class="detail-scene" src="${x.image}" alt="第${x.n}首の情景"></div><div class="detail-verses"><div class="detail-verse"><b>上の句</b><p>${x.kami}</p><div class="detail-reading">${x.kread}</div></div><div class="detail-verse"><b>下の句</b><p>${x.shimo}</p><div class="detail-reading">${x.sread}</div></div></div></div><div class="notice">学習状況：${state.status[n]||'未学習'}　正答数：${state.correct[n]||0} / ${state.attempts[n]||0}</div><div class="toolbar" style="justify-content:center"><button onclick="speakPoem('${x.kread}','${x.sread}',${x.n})">読み上げ</button></div><div class="detail-nav"><button class="secondary" onclick="showDetail(${Math.max(1,n-1)})" ${n===1?'disabled':''}>前の句</button><button onclick="showDetail(${Math.min(100,n+1)})" ${n===100?'disabled':''}>次の句</button></div>`;
       el.classList.remove('hidden');
     }
     function backToPoemList(){
