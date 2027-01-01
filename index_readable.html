@@ -4,7 +4,7 @@
     <meta charset="utf-8"/>
     <meta content="width=device-width,initial-scale=1" name="viewport"/>
     <title>
-      百人一首記憶アプリ v1.0.22
+      百人一首記憶アプリ v1.0.23
     </title>
     <style>
       :root
@@ -4205,82 +4205,75 @@
 </style>
 
 
-<style id="v1022-targeted-fixes">
-  /* v1.0.22: only the three requested layout corrections, based on v1.0.21. */
-
-  /* ゲーム：1行の札は中央、複数行の札は上端から表示する。 */
-  .game-active #gplay .game-card-text
+<style id="v1-0-23-layout-fixes">
+  /* ゲーム：札の改行はJavaScriptで挿入したbrだけに限定する。 */
+  .game-active #gplay .game-card
+  {
+    white-space:nowrap;
+  }
+  .game-active #gplay .game-card .game-card-text
   {
     display:block;
+    white-space:nowrap;
     writing-mode:inherit;
     text-orientation:inherit;
-    white-space:inherit;
   }
   .game-active #gplay .game-card:not(.is-multiline)
   {
-    justify-content:center!important;
+    justify-content:center;
   }
   .game-active #gplay .game-card.is-multiline
   {
-    justify-content:flex-start!important;
+    justify-content:flex-start;
   }
 
-  /* 練習：メインパネル全体を少しだけ上へ移動する。 */
+  /* 練習：パネル全体を少しだけ上へ移動。内部の配置は変更しない。 */
   #practice > .panel
   {
     transform:translateY(-10px);
   }
 
-  /* データ詳細：意味・画像を左、上の句・下の句を右に収める。 */
+  /* データ詳細：左に意味・画像、右に上の句・下の句を配置する。
+     高さ固定やoverflow:hiddenによる内容の切り取りは行わない。 */
   #poem-detail .detail-layout
   {
-    height:clamp(220px,31vh,280px)!important;
-    min-height:0!important;
-    grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;
-    align-items:stretch!important;
-    overflow:hidden!important;
+    grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+    align-items:stretch;
+    gap:clamp(12px,1.8vw,22px);
   }
   #poem-detail .detail-scene-column
   {
-    height:100%!important;
-    min-height:0!important;
-    overflow:hidden!important;
-  }
-  #poem-detail .detail-meaning
-  {
-    flex:0 1 auto!important;
-    min-height:0!important;
-    max-height:42%!important;
-    overflow:auto!important;
+    min-width:0;
   }
   #poem-detail .detail-scene
   {
-    flex:1 1 0!important;
-    width:100%!important;
-    height:auto!important;
-    min-height:0!important;
-    max-height:none!important;
-    object-fit:contain!important;
+    width:100%;
+    max-width:100%;
+    height:clamp(150px,24vh,220px);
+    min-height:0;
+    max-height:none;
+    flex:0 1 auto;
+    object-fit:contain;
   }
   #poem-detail .detail-verses
   {
-    height:100%!important;
-    min-height:0!important;
-    grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    align-items:stretch!important;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:clamp(8px,1vw,14px);
+    min-width:0;
+    width:100%;
   }
   #poem-detail .detail-verse
   {
-    height:100%!important;
-    min-height:0!important;
-    overflow:hidden!important;
+    min-width:0;
   }
   #poem-detail .detail-verse p
   {
-    height:calc(100% - 28px)!important;
-    min-height:0!important;
-    max-height:none!important;
+    height:auto;
+    min-height:220px;
+    max-height:none;
   }
+
   @media(max-width:760px)
   {
     #practice > .panel
@@ -4289,45 +4282,25 @@
     }
     #poem-detail .detail-layout
     {
-      height:auto!important;
-      min-height:0!important;
-      grid-template-columns:minmax(0,1fr)!important;
-      grid-template-rows:auto auto!important;
-      overflow:visible!important;
-    }
-    #poem-detail .detail-scene-column
-    {
-      height:auto!important;
-      overflow:visible!important;
-    }
-    #poem-detail .detail-meaning
-    {
-      max-height:none!important;
+      grid-template-columns:minmax(0,1fr);
     }
     #poem-detail .detail-scene
     {
-      flex:0 0 150px!important;
-      width:min(100%,360px)!important;
-      height:150px!important;
-      min-height:150px!important;
-      max-height:150px!important;
+      height:165px;
+      min-height:0;
+      max-height:none;
     }
     #poem-detail .detail-verses
     {
-      height:auto!important;
-      grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    }
-    #poem-detail .detail-verse
-    {
-      height:220px!important;
-      min-height:220px!important;
+      grid-template-columns:repeat(2,minmax(0,1fr));
     }
     #poem-detail .detail-verse p
     {
-      height:175px!important;
+      min-height:210px;
     }
   }
 </style>
+
 </head>
 <body>
   <header>
@@ -4345,7 +4318,7 @@
       </div>
     </div>
     <div class="version">
-      OFFLINE LEARNING · v1.0.22
+      OFFLINE LEARNING · v1.0.23
     </div>
   </header>
   <main>
@@ -4931,7 +4904,7 @@
       </div>
     </section>
     <div class="footer">
-      百人一首記憶アプリ v1.0.22 · オフライン対応 · 学習データはこのブラウザー内に保存されます
+      百人一首記憶アプリ v1.0.15 · オフライン対応 · 学習データはこのブラウザー内に保存されます
     </div>
   </main>
   <script>
@@ -5532,14 +5505,14 @@
       const configuredChars=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--karuta-card-line-chars'),10);
       const charsPerLine=Number.isFinite(configuredChars)&&configuredChars>0?configuredChars:5;
       const characters=Array.from(sourceText);
-      const cardText=document.createElement('span');
-      cardText.className='game-card-text';
-      if(characters.length>charsPerLine)card.classList.add('is-multiline');
+      const textElement=document.createElement('span');
+      textElement.className='game-card-text';
       for(let index=0;index<characters.length;index+=charsPerLine){
-        if(index)cardText.appendChild(document.createElement('br'));
-        cardText.appendChild(document.createTextNode(characters.slice(index,index+charsPerLine).join('')));
+        if(index)textElement.appendChild(document.createElement('br'));
+        textElement.appendChild(document.createTextNode(characters.slice(index,index+charsPerLine).join('')));
       }
-      card.appendChild(cardText);
+      if(characters.length>charsPerLine)card.classList.add('is-multiline');
+      card.appendChild(textElement);
       card.setAttribute('aria-label',`第${poem.n}首 ${poem.shimo}`);
       card.addEventListener('click',()=>selectKarutaCard(card));
       box.appendChild(card);gCardMap.set(poem.n,card);
@@ -5726,7 +5699,6 @@
       document.getElementById('dlist').classList.add('hidden');
       el.innerHTML=`<div class="row between"><span class="pill">第${x.n}首 · 第${x.group}グループ</span><button class="secondary" onclick="backToPoemList()">一覧に戻る</button></div><h3 style="text-align:center;font-family:serif">${x.author}</h3><div class="detail-layout"><div class="detail-scene-column"><div class="detail-meaning"><b>歌の意味</b><br>${x.meaning}</div><img class="detail-scene" src="${x.image}" alt="第${x.n}首の情景"></div><div class="detail-verses"><div class="detail-verse"><b>上の句</b><p>${x.kami}</p><div class="detail-reading">${x.kread}</div></div><div class="detail-verse"><b>下の句</b><p>${x.shimo}</p><div class="detail-reading">${x.sread}</div></div></div></div><div class="notice">学習状況：${state.status[n]||'未学習'}　正答数：${state.correct[n]||0} / ${state.attempts[n]||0}</div><div class="toolbar" style="justify-content:center"><button onclick="speak('${x.kread}、${x.sread}')">読み上げ</button></div><div class="detail-nav"><button class="secondary" onclick="showDetail(${Math.max(1,n-1)})" ${n===1?'disabled':''}>前の句</button><button onclick="showDetail(${Math.min(100,n+1)})" ${n===100?'disabled':''}>次の句</button></div>`;
       el.classList.remove('hidden');
-
     }
     function backToPoemList(){
       document.getElementById('poem-detail').classList.add('hidden');
