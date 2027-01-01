@@ -4,7 +4,7 @@
     <meta charset="utf-8"/>
     <meta content="width=device-width,initial-scale=1" name="viewport"/>
     <title>
-      百人一首記憶アプリ v1.0.25
+      百人一首記憶アプリ v1.0.26
     </title>
     <style>
       :root
@@ -4400,6 +4400,54 @@
   }
 </style>
 
+
+<style id="v1-0-26-display-adjustments">
+  .header-tools
+  {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+    justify-content:flex-end;
+  }
+  .header-tools .version
+  {
+    white-space:nowrap;
+  }
+
+  /* ゲーム：カード文字を前回位置からさらに2px下げる。 */
+  .game-active #gplay .game-card .game-card-text
+  {
+    transform:translateY(4px)!important;
+  }
+
+  /* 百首詳細：上の句・下の句カードの横幅を少しだけ縮める。 */
+  #poem-detail .detail-verses
+  {
+    grid-template-columns:repeat(2,minmax(0,118px))!important;
+    justify-content:center!important;
+    gap:10px!important;
+  }
+  #poem-detail .detail-verse
+  {
+    width:100%!important;
+  }
+  @media(max-width:760px)
+  {
+    #poem-detail .detail-verses
+    {
+      grid-template-columns:repeat(2,minmax(0,118px))!important;
+    }
+  }
+  @media(max-width:420px)
+  {
+    #poem-detail .detail-verses
+    {
+      grid-template-columns:repeat(2,minmax(0,min(118px,1fr)))!important;
+    }
+  }
+</style>
+
 </head>
 <body>
   <header>
@@ -4416,8 +4464,9 @@
         </small>
       </div>
     </div>
-    <div class="version">
-      OFFLINE LEARNING · v1.0.25
+    <div class="header-tools">
+      <button class="secondary" type="button" onclick="resetPageZoom()">表示倍率を100%に戻す</button>
+      <div class="version">OFFLINE LEARNING · v1.0.26</div>
     </div>
   </header>
   <main>
@@ -5108,7 +5157,7 @@
     99|後鳥羽院|人もをし 人も恨めし あぢきなく|世を思ふゆゑに もの思ふ身は|ひともおしひともうらめしあじきなく|よをおもうゆえにものおもうみは
     100|順徳院|百敷や 古き軒端の しのぶにも|なほあまりある 昔なりけり|ももしきやふるきのきばのしのぶにも|なおあまりあるむかしなりけり`;
     const poems=raw.trim().split('\n').map(line=>{let [n,author,kami,shimo,kread,sread]=line.split('|');return {n:+n,author,kami,shimo,kread,sread,group:Math.ceil(+n/10)}});
-    const sceneImages=["images/poem001.webp","images/poem002.webp","images/poem003.webp","images/poem004.webp","images/poem005.webp","images/poem006.webp","images/poem007.webp","images/poem008.webp","images/poem009.webp","images/poem010.webp","images/poem011.webp","images/poem012.webp","images/poem013.webp","images/poem014.webp","images/poem015.webp","images/poem016.webp","images/poem017.webp","images/poem018.webp","images/poem019.webp","images/poem020.webp","images/poem021.webp","images/poem022.webp","images/poem023.webp","images/poem024.webp","images/poem025.webp","images/poem026.webp","images/poem027.webp","images/poem028.webp","images/poem029.webp","images/poem030.webp","images/poem031.webp","images/poem032.webp","images/poem033.webp","images/poem034.webp","images/poem035.webp","images/poem036.webp","images/poem037.webp","images/poem038.webp","images/poem039.webp","images/poem040.webp","images/poem041.webp","images/poem042.webp","images/poem043.webp","images/poem044.webp","images/poem045.webp","images/poem046.webp","images/poem047.webp","images/poem048.webp","images/poem049.webp","images/poem050.webp","images/poem051.webp","images/poem052.webp","images/poem053.webp","images/poem054.webp","images/poem055.webp","images/poem056.webp","images/poem057.webp","images/poem058.webp","images/poem059.webp","images/poem060.webp","images/poem061.webp","images/poem062.webp","images/poem063.webp","images/poem064.webp","images/poem065.webp","images/poem066.webp","images/poem067.webp","images/poem068.webp","images/poem069.webp","images/poem070.webp","images/poem071.webp","images/poem072.webp","images/poem073.webp","images/poem074.webp","images/poem075.webp","images/poem076.webp","images/poem077.webp","images/poem078.webp","images/poem079.webp","images/poem080.webp","images/poem081.webp","images/poem082.webp","images/poem083.webp","images/poem084.webp","images/poem085.webp","images/poem086.webp","images/poem087.webp","images/poem088.webp","images/poem089.webp","images/poem090.webp","images/poem091.webp","images/poem092.webp","images/poem093.webp","images/poem094.webp","images/poem095.webp","images/poem096.webp","images/poem097.webp","images/poem098.webp","images/poem099.webp","images/poem100.webp"];
+    const sceneImages=["images/poem001.svg","images/poem002.svg","images/poem003.svg","images/poem004.svg","images/poem005.svg","images/poem006.svg","images/poem007.svg","images/poem008.svg","images/poem009.svg","images/poem010.svg","images/poem011.svg","images/poem012.svg","images/poem013.svg","images/poem014.svg","images/poem015.svg","images/poem016.svg","images/poem017.svg","images/poem018.svg","images/poem019.svg","images/poem020.svg","images/poem021.svg","images/poem022.svg","images/poem023.svg","images/poem024.svg","images/poem025.svg","images/poem026.svg","images/poem027.svg","images/poem028.svg","images/poem029.svg","images/poem030.svg","images/poem031.svg","images/poem032.svg","images/poem033.svg","images/poem034.svg","images/poem035.svg","images/poem036.svg","images/poem037.svg","images/poem038.svg","images/poem039.svg","images/poem040.svg","images/poem041.svg","images/poem042.svg","images/poem043.svg","images/poem044.svg","images/poem045.svg","images/poem046.svg","images/poem047.svg","images/poem048.svg","images/poem049.svg","images/poem050.svg","images/poem051.svg","images/poem052.svg","images/poem053.svg","images/poem054.svg","images/poem055.svg","images/poem056.svg","images/poem057.svg","images/poem058.svg","images/poem059.svg","images/poem060.svg","images/poem061.svg","images/poem062.svg","images/poem063.svg","images/poem064.svg","images/poem065.svg","images/poem066.svg","images/poem067.svg","images/poem068.svg","images/poem069.svg","images/poem070.svg","images/poem071.svg","images/poem072.svg","images/poem073.svg","images/poem074.svg","images/poem075.svg","images/poem076.svg","images/poem077.svg","images/poem078.svg","images/poem079.svg","images/poem080.svg","images/poem081.svg","images/poem082.svg","images/poem083.svg","images/poem084.svg","images/poem085.svg","images/poem086.svg","images/poem087.svg","images/poem088.svg","images/poem089.svg","images/poem090.svg","images/poem091.svg","images/poem092.svg","images/poem093.svg","images/poem094.svg","images/poem095.svg","images/poem096.svg","images/poem097.svg","images/poem098.svg","images/poem099.svg","images/poem100.svg"];
     const poemMeanings=["秋の田の仮小屋は屋根の苫の目が粗いので、私の袖は夜露に濡れ続けている。", "春が過ぎて、もう夏が来たらしい。天の香具山には白い衣が干してある。", "山鳥の長く垂れた尾のように、長い長い秋の夜を、私はひとりで寝るのだろうか。", "田子の浦へ出て見渡すと、富士の高い峰に真っ白な雪が降り続いている。", "奥山で紅葉を踏み分けて鳴く鹿の声を聞くと、秋の寂しさが身にしみる。", "かささぎが架けたという橋に霜が降りて白く見える。夜もすっかり更けたのだなあ。", "大空を見上げると月が出ている。あれは故郷の春日にある三笠山に出ていた月だろうか。", "私の庵は都の東南にあって、静かに暮らしている。世を憂しとして宇治山に住むと人は言う。", "桜の色もすっかりあせてしまった。むなしく時が過ぎ、物思いにふけっているうちに。", "これがあの、行く人も帰る人も別れ、知る人も知らない人も出会う逢坂の関なのだ。", "広い海原を多くの島々を目指して漕ぎ出したと、人々に伝えておくれ、漁師の小舟よ。", "空を吹く風よ、雲の通り道を吹き閉ざしておくれ。天女の姿をもう少し見ていたい。", "筑波山の峰から流れ落ちる男女川のように、私の恋心も積もって深い淵になった。", "陸奥のしのぶずりの模様のように、私の心が乱れたのはあなたのせい。私のせいではない。", "あなたのために春の野へ出て若菜を摘むと、私の袖に雪が降りかかる。", "別れて因幡へ行っても、松の名のようにあなたが待っていると聞けば、すぐ帰って来よう。", "神代にもなかったほど、竜田川の水面を紅葉が鮮やかな紅色に染めている。", "住之江の岸に寄る波のように、夜の夢の中でさえ、あなたは人目を避けるのだろうか。", "難波潟の短い葦の節ほどのわずかな間さえ会わず、この世を過ごせというのですか。", "これほど思い悩んでいるのだから、いっそ命を懸けてもあなたに会いたい。", "すぐ行くと言ったその言葉を信じて、九月の長い夜に有明の月が出るまで待ってしまった。", "吹くとすぐ秋草や木々がしおれる。なるほど山から吹く風を嵐というのだろう。", "月を見ると、さまざまな悲しみが湧いてくる。秋は私ひとりだけのものではないのに。", "旅の神への供え物も用意できなかったが、手向山の紅葉を錦として神のお心に任せよう。", "逢坂山のさねかずらという名のように、誰にも知られずあなたのもとへ通う方法があれば。", "小倉山の紅葉よ、心があるなら、もう一度天皇のお出ましがあるまで散らずに待っておくれ。", "泉川のように湧き出る恋心。まだ一度も会ったことがないのに、どうしてこんなに恋しいのだろう。", "山里は冬になると寂しさがいっそう深まる。訪ねる人もなく、草も枯れてしまうと思うと。", "初霜が降りて白菊と見分けにくい。手探りで折るなら、これが菊だろうか。", "有明の月を残してあなたと別れてから、夜明けほどつらく悲しいものはない。", "夜明けの月かと思うほど、吉野の里には白雪が一面に降り積もっている。", "山の川に風が作った柵のようなものは、流れきれずにたまった紅葉だった。", "日の光がのどかな春の日なのに、どうして桜の花は落ち着きなく散っていくのだろう。", "高砂の松も昔からの友ではなくなった。これから誰を親しい友とすればよいのだろう。", "あなたの心は分からないけれど、故郷の梅の花は昔と変わらぬ香りで咲いている。", "夏の夜は、まだ宵だと思っているうちに明けてしまう。月は雲のどこに宿っているのだろう。", "秋の野に風が吹き、白露が真珠のように散っている。糸でつなぎ留められない玉のようだ。", "私が忘れられることは構わない。それより、誓いを立てたあなたの命が失われるのが惜しい。", "忍ぶ草のように恋心を隠しているのに、どうしてこんなにもあの人が恋しいのだろう。", "隠していた恋が顔に表れてしまい、何か思い悩んでいるのかと人に尋ねられるほどだ。", "恋をしているという私の噂が、まだ人に知られず始めたばかりなのに、もう広まってしまった。", "互いに涙で袖を絞るほど固く約束した。末の松山を波が越えないように、心変わりしないと。", "あなたに逢った後の恋しさに比べれば、逢う前は何も思っていなかったようなものだ。", "逢うことがまったくなければ、あなたも自分も恨まずに済んだのに。", "私の悲しみを分かってくれる人もいない。私はむなしくこの世を去ってしまうのだろう。", "由良の海峡で舵を失った舟人のように、行く先も分からない恋の道に迷っている。", "つる草が生い茂る寂しい宿には人影もないが、秋だけは訪れてきた。", "風が強く岩に波が砕けるように、私だけが心を砕いて恋に悩んでいる。", "宮中を守る兵のかがり火は、夜は燃え昼は消える。そのように恋心も燃えたり消えたりする。", "あなたのためなら惜しくなかった命なのに、あなたに逢えた今は、長く生きたいと思う。", "私の燃える思いを、あなたは少しも知らないでしょう。どう伝えればよいのだろう。", "夜が明ければまた夕方が来ると分かっていても、あなたと別れる朝は恨めしい。", "嘆きながらひとりで眠る夜が明けるまで、どれほど長いかあなたには分からないでしょう。", "いつまでも忘れないという約束が難しいなら、せめて今日を最後に命が尽きてほしい。", "滝の音は聞こえなくなって久しいが、その名声だけは今も世に伝わっている。", "この命が長くないのなら、あの世への思い出に、もう一度だけあなたに逢いたい。", "久しぶりに巡り会ったのに、見分ける間もなく雲に隠れてしまった夜半の月のようだ。", "風が吹けば笹原がそよぐように、あなたを忘れるはずがない。どうして忘れられよう。", "ためらわずに寝てしまえばよかった。夜が更け、月が傾くまで眺めてしまった。", "大江山を越える道は遠く、まだ天橋立を踏んだこともないし、母からの便りも見ていない。", "昔、奈良の都で咲いていた八重桜が、今日は宮中で美しく咲き誇っている。", "夜のうちに鶏の鳴きまねでだまそうとしても、逢坂の関は決して通しません。", "今はもうきっぱり諦めると、あなたに人づてでなく直接伝える方法があれば。", "夜明けの宇治川に霧が途切れ途切れに流れ、その間から川の杭が次々と現れる。", "恨み悲しんで涙で袖が乾かない。それなのに恋のために評判まで失うのは惜しい。", "山桜よ、私と一緒にしみじみと感じておくれ。花のほかに心を知る人はいない。", "春の夜の夢のような腕枕なのに、むなしい噂が立つのは惜しい。", "望まぬままこの世に生き長らえたなら、きっと恋しく思うだろう、今夜の月を。", "嵐に吹かれて散った三室山の紅葉が、竜田川を錦のように染めている。", "寂しさに耐えかねて宿を出て眺めると、どこも同じ秋の夕暮れの寂しさだった。", "夕方になると門前の田の稲葉を鳴らし、葦ぶきの小屋に秋風が吹いてくる。", "高師の浜に立つむなしい波のように、あなたの誘いに乗れば袖を濡らしてしまいそうだ。", "高砂の山の峰に桜が咲いた。遠くの山を覆う霞よ、どうか立たないでおくれ。", "つれない人の心が、初瀬の山おろしのように冷たくなるよう祈ったわけではないのに。", "あなたが約束してくれた言葉を頼みにしてきたのに、今年の秋もむなしく過ぎていくようだ。", "広い海へ漕ぎ出して見ると、空の雲と見間違えるほど沖の白波が広がっている。", "川の瀬が速く岩にせき止められても、分かれた水がまた合流するように、いつか逢いたい。", "淡路島から渡ってくる千鳥の声に、須磨の関守は幾夜も目を覚ましたことだろう。", "秋風にたなびく雲の切れ間から、月の光が明るく澄んで差し込んでいる。", "あなたの心がいつまでも変わらないか分からず、乱れた黒髪のように今朝は思い悩んでいる。", "ほととぎすが鳴いた方を眺めると、そこにはただ有明の月が残っているだけだった。", "思い悩んでも命はあるのに、つらさに耐えられず涙だけが流れてしまう。", "この世には逃れる道がない。深い山奥に入っても、鹿が悲しげに鳴いている。", "長く生きれば、今のつらい日々もいつか懐かしく思い出されるのだろうか。", "一晩中もの思いをしていると夜が明けない。寝室の隙間さえ冷たく感じられる。", "月が私に嘆けと言ったわけでもないのに、月を恨むように涙を流している。", "にわか雨の露も乾かない槙の葉に、秋の夕暮れの霧が立ち上っていく。", "難波江の葦の刈り根の一夜の契りのために、命を懸けて恋し続けるのだろうか。", "命が絶えるなら絶えてしまえ。生き続ければ、恋を隠す心が弱くなりそうだから。", "雄島の漁師の袖でさえ濡れても色は変わらない。私の涙の袖を見せたいものだ。", "霜の降りる寒い夜、むしろの上に衣を片袖だけ敷いて、私はひとりで寝るのだろうか。", "私の袖は潮が引いても見えない沖の石のように、誰も知らないまま涙で乾く暇がない。", "この世がいつまでも変わらず続いてほしい。渚を漕ぐ漁師の小舟と綱を引く姿がいとおしい。", "吉野の山に秋風が吹き、夜が更けると、故郷は寒く衣を打つ音が聞こえる。", "身のほど知らずながら、この世の人々を覆い守りたい。私の墨染めの袖で。", "花を散らす嵐の庭で、雪のように降っているのは花ではなく、老いていく私自身だった。", "松帆の浦の夕なぎに藻塩を焼くように、来ない人を待ち、私は恋に焦がれている。", "風がそよぐならの小川の夕暮れには、禊の行事が行われ、まだ夏であることが感じられる。", "人は愛おしくも恨めしくもある。世の中を思い悩むからこそ、私の心も晴れないのだ。", "宮中の古い軒端に生える忍ぶ草を見ると、昔の栄えた時代がいくら懐かしく思っても思い尽くせない。"];
     poems.forEach(x=>{x.meaning=poemMeanings[x.n-1]||'歌の情景や言葉の意味を読み解きます。';x.image=sceneImages[x.n-1]});
     let state=JSON.parse(localStorage.getItem('hyakunin_state')||'{}');
@@ -5129,6 +5178,12 @@
       updateHome()
     }
     let practiceSpeakTimer=null;
+    function resetPageZoom(){
+      document.documentElement.style.zoom='100%';
+      document.body.style.zoom='100%';
+      const viewport=document.querySelector('meta[name="viewport"]');
+      if(viewport) viewport.setAttribute('content','width=device-width,initial-scale=1');
+    }
     function show(id){
       stopPracticeAudio();
       stopCpuThinking();
