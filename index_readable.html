@@ -4,7 +4,7 @@
     <meta charset="utf-8"/>
     <meta content="width=device-width,initial-scale=1" name="viewport"/>
     <title>
-      百人一首記憶アプリ v1.0.31
+      百人一首記憶アプリ v1.0.32
     </title>
     <style>
       :root
@@ -4466,7 +4466,7 @@
     </div>
     <div class="header-tools">
       <button class="secondary" type="button" onclick="resetPageZoom()">表示倍率を100%に戻す</button>
-      <div class="version">OFFLINE LEARNING · v1.0.31</div>
+      <div class="version">OFFLINE LEARNING · v1.0.32</div>
     </div>
   </header>
   <main>
@@ -5316,9 +5316,63 @@
     }
     // 小書き仮名を直前の仮名と同じ一拍として数え、標準の句切れで分割する。
     // 標準拍数と実際の読みのまとまりが異なる歌は poemReadingCuts に個別指定する。
+    // 読み上げの句切り。上の句は5・7・5拍、下の句は7・7拍を基本とし、
+    // 第21首の下の句のみ、朗読上のまとまりに合わせて8・8拍に分ける。
     const poemReadingCuts={
       21:{lower:[8,8]}
     };
+    // 読み仮名のうち、助詞の「は」など発音が「わ」となる箇所を読み上げ用に補正する。
+    // 和歌本文（kami / shimo）は変更せず、表示用の歴史的仮名遣いも保持する。
+    const pronunciationOverrides={
+      1:{sread:'わがころもでわつゆにぬれつつ'},
+      2:{sread:'ころもほすちょうあまのかぐやま'},
+      4:{sread:'ふじのたかねにゆきわふりつつ'},
+      5:{sread:'こえきくときぞあきわかなしき'},
+      8:{kread:'わがいおわみやこのたつみしかぞすむ',sread:'よをうじやまとひとわいうなり'},
+      9:{kread:'はなのいろわうつりにけりないたずらに'},
+      10:{kread:'これやこのゆくもかえるもわかれてわ'},
+      11:{sread:'ひとにわつげよあまのつりぶね'},
+      15:{sread:'わがころもでにゆきわふりつつ'},
+      17:{sread:'からくれないにみずくくるとわ'},
+      23:{sread:'わがみひとつのあきにわあらねど'},
+      32:{kread:'やまがわにかぜのかけたるしがらみわ'},
+      35:{kread:'ひとわいさこころもしらずふるさとは'},
+      36:{kread:'なつのよわまだよいながらあけぬるを'},
+      37:{kread:'しらつゆにかぜのふきしくあきののわ'},
+      40:{kread:'しのぶれどいろにいでにけりわがこいわ'},
+      41:{kread:'こいすちょうわがなわまだきたちにけり'},
+      43:{sread:'むかしわものをおもわざりけり'},
+      44:{kread:'あうことのたえてしなくわなかなかに'},
+      45:{kread:'あわれともいうべきひとわおもおえで'},
+      49:{kread:'みかきもりえじのたくひのよるわもえ',sread:'ひるわきえつつものをこそおもえ'},
+      51:{kread:'かくとだにえやわいぶきのさしもぐさ'},
+      52:{kread:'あけぬればくるるものとわしりながら'},
+      53:{kread:'なげきつつひとりぬるよのあくるまわ',sread:'いかにひさしきものとかしる'},
+      55:{kread:'たきのおとわたえてひさしくなりぬれど'},
+      58:{sread:'いでそよひとをわすれやわする'},
+      62:{kread:'よをこめてとりのそらねわはかるとも',sread:'よにおうさかのせきわゆるさじ'},
+      63:{kread:'いまわただおもいたえなんとばかりを'},
+      69:{kread:'あらしふくみむろのやまのもみじばわ'},
+      72:{kread:'おとにきくたかしのはまのあだなみわ'},
+      74:{sread:'はげしかれとわいのらぬものを'},
+      80:{sread:'みだれてけさわものをこそおもえ'},
+      82:{sread:'うきにたえぬわなみだなりけり'},
+      85:{kread:'よもすがらものおもうころわあけやらで'},
+      86:{kread:'なげけとてつきやわものをおもわする'},
+      90:{sread:'ぬれにぞぬれしいろわかわらず'},
+      92:{kread:'わがそでわしおひにみえぬおきのいしの'},
+      93:{kread:'よのなかわつねにもがもななぎさこぐ'},
+      96:{sread:'ふりゆくものわわがみなりけり'},
+      98:{kread:'かぜそよぐならのおがわのゆうぐれわ'},
+      99:{sread:'よをおもうゆえにものおもうみわ'}
+    };
+    poems.forEach(poem=>{
+      const override=pronunciationOverrides[poem.n];
+      if(override){
+        if(override.kread)poem.kread=override.kread;
+        if(override.sread)poem.sread=override.sread;
+      }
+    });
     function splitMora(text,counts){
       const chars=Array.from(String(text||'').replace(/[\\s　、。，．・「」『』]/g,''));
       const small='ゃゅょぁぃぅぇぉゎャュョァィゥェォヮヵヶ';
