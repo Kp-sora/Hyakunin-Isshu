@@ -4,7 +4,7 @@
     <meta charset="utf-8"/>
     <meta content="width=device-width,initial-scale=1" name="viewport"/>
     <title>
-      百人一首記憶アプリ v1.0.28
+      百人一首記憶アプリ v1.0.29
     </title>
     <style>
       :root
@@ -4466,7 +4466,7 @@
     </div>
     <div class="header-tools">
       <button class="secondary" type="button" onclick="resetPageZoom()">表示倍率を100%に戻す</button>
-      <div class="version">OFFLINE LEARNING · v1.0.28</div>
+      <div class="version">OFFLINE LEARNING · v1.0.29</div>
     </div>
   </header>
   <main>
@@ -5285,29 +5285,60 @@
       state.status[n]=rate>=.85&&state.attempts[n]>=3?'習得':state.attempts[n]>=2?'学習中':'学習中';
       save()
     }
-    function japaneseVoice(){
+    function japaneseVoice(mode='normal'){
       if(!('speechSynthesis'in window))return null;
       const voices=speechSynthesis.getVoices().filter(v=>/^ja([_-]|$)/i.test(v.lang));
       if(!voices.length)return null;
       const score=v=>{
         const n=(v.name||'').toLowerCase();
-        return (v.localService?30:0)+(/natural|nanami|haruka|kyoko|google 日本語|japanese/i.test(n)?20:0)+(/online|network/i.test(n)?-10:0);
-      }
-      ;
+        let value=v.localService?30:0;
+        if(mode==='normal'){
+          if(/male|man|男|男性|ichiro|takumi/i.test(n))value+=45;
+          if(/female|woman|女|女性|nanami|haruka|kyoko/i.test(n))value-=15;
+          if(/natural|premium|enhanced/i.test(n))value+=12;
+        }else{
+          if(/natural|premium|enhanced/i.test(n))value+=15;
+        }
+        if(/online|network/i.test(n))value-=10;
+        return value
+      };
       return [...voices].sort((a,b)=>score(b)-score(a))[0]||null;
     }
-    function makePoemUtterance(text){
+    function makePoemUtterance(text,mode='normal'){
       const u=new SpeechSynthesisUtterance(text);
       u.lang='ja-JP';
-      u.rate=.82;
-      u.pitch=.96;
+      u.rate=mode==='game'?.88:.82;
+      u.pitch=mode==='game'?1.02:.90;
       u.volume=1;
-      const voice=japaneseVoice();
+      const voice=japaneseVoice(mode);
       if(voice)u.voice=voice;
       return u;
     }
+    // 小書き仮名を直前の仮名と同じ一拍として数え、和歌の五・七・五／七・七で区切る。
+    function splitMora(text,counts){
+      const chars=Array.from(String(text||'').replace(/[\\s　、。，．・「」『』]/g,''));
+      const small='ゃゅょぁぃぅぇぉゎャュョァィゥェォヮヵヶ';
+      const result=[];
+      let pos=0;
+      counts.forEach(count=>{
+        let chunk='',mora=0;
+        while(pos<chars.length&&mora<count){
+          const ch=chars[pos++];
+          chunk+=ch;
+          if(!small.includes(ch))mora++
+        }
+        if(chunk)result.push(chunk)
+      });
+      if(pos<chars.length)result.push(chars.slice(pos).join(''));
+      return result.filter(Boolean)
+    }
+    // 句末の母音に余韻を付ける。長音記号は読み上げ専用で、表示本文には反映しない。
+    function lengthenEnding(text){
+      const value=String(text||'').trim();
+      if(!value)return value;
+      return /[ー〜～]$/.test(value)?value:value+'ー'
+    }
     let audioToken=0,audioTimeout=null;
-    // 練習音声の停止：予約中の読み上げや待機タイマーも解除する。
     function stopPracticeAudio(){
       audioToken++;
       if(practiceSpeakTimer){
@@ -5320,29 +5351,49 @@
       }
       if('speechSynthesis' in window)speechSynthesis.cancel()
     }
+    function speakSequence(parts,mode='normal',pause=300,onFinished){
+      if(!('speechSynthesis'in window)){
+        if(typeof onFinished==='function')onFinished();
+        return
+      }
+      stopPracticeAudio();
+      const token=audioToken;
+      const queue=parts.filter(Boolean).map(lengthenEnding);
+      let index=0;
+      const next=()=>{
+        if(token!==audioToken||index>=queue.length){
+          if(index>=queue.length&&typeof onFinished==='function')onFinished();
+          return
+        }
+        const utterance=makePoemUtterance(queue[index++],mode);
+        let advanced=false;
+        const advance=()=>{
+          if(advanced)return;
+          advanced=true;
+          if(token!==audioToken)return;
+          if(index<queue.length){
+            audioTimeout=setTimeout(()=>{audioTimeout=null;next()},pause)
+          }else if(typeof onFinished==='function')onFinished()
+        };
+        utterance.onend=advance;
+        utterance.onerror=advance;
+        speechSynthesis.speak(utterance)
+      };
+      next()
+    }
     function speak(text){
       if(!('speechSynthesis'in window)){
         alert('このブラウザーでは音声読み上げを利用できません。');
         return
       }
-      stopPracticeAudio();
-      const token=audioToken;
       const parts=String(text).split('、').map(v=>v.trim()).filter(Boolean);
-      if(parts.length<2){
-        speechSynthesis.speak(makePoemUtterance(parts[0]||text));
-        return
-      }
-      const first=makePoemUtterance(parts[0]+'。'),second=makePoemUtterance(parts.slice(1).join('、')+'。');
-      let continued=false;
-      const continueReading=()=>{
-        if(continued)return;
-        continued=true;
-        audioTimeout=setTimeout(()=>{audioTimeout=null;if(token===audioToken)speechSynthesis.speak(second)},200)
-      }
-      ;
-      first.onend=continueReading;
-      first.onerror=continueReading;
-      speechSynthesis.speak(first);
+      speakSequence(parts.length?parts:[String(text)],'normal',320)
+    }
+    // 和歌本文の読みを五・七・五／七・七に分け、句末に余韻を付けて読む。
+    function speakPoem(kread,sread){
+      const upper=splitMora(kread,[5,7,5]);
+      const lower=splitMora(sread,[7,7]);
+      speakSequence([...upper,...lower],'normal',320)
     }
     // 選択されたグループの百人一首を練習用デッキにし、最初の歌を表示する。
     // 練習開始：選択したグループの歌を準備し、学習画面へ切り替える。
@@ -5385,7 +5436,7 @@
       document.getElementById('pshimo').style.display='block';
       document.getElementById('psread').style.display='block';
       if(practiceSpeakTimer)clearTimeout(practiceSpeakTimer);
-      practiceSpeakTimer=setTimeout(()=>{practiceSpeakTimer=null;speak(x.kread+'、'+x.sread)},250)
+      practiceSpeakTimer=setTimeout(()=>{practiceSpeakTimer=null;speakPoem(x.kread,x.sread)},250)
     }
     // 現在表示中の歌を音声で読み上げる。
     function speakCurrent(){
@@ -5615,18 +5666,9 @@
         if(typeof onFinished==='function')setTimeout(onFinished,1200);
         return
       }
-      speechSynthesis.cancel();
-      const utterance=makePoemUtterance(gCurrent.kread+'。');
-      let completed=false;
-      const finish=()=>{
-        if(completed)return;
-        completed=true;
-        if(typeof onFinished==='function')onFinished()
-      }
-      ;
-      utterance.onend=finish;
-      utterance.onerror=finish;
-      speechSynthesis.speak(utterance)
+      const upper=splitMora(gCurrent.kread,[5,7,5]);
+      // ゲームは競技かるた風のテンポを意識し、句ごとに区切って読み上げる。
+      speakSequence(upper,'game',260,onFinished)
     }
     function startGame(){
       if(gCpuTimer){
