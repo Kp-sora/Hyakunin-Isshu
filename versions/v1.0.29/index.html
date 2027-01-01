@@ -5317,7 +5317,7 @@
     // 小書き仮名を直前の仮名と同じ一拍として数え、和歌の五・七・五／七・七で区切る。
     function splitMora(text,counts){
       const chars=Array.from(String(text||'').replace(/[\\s　、。，．・「」『』]/g,''));
-      const small='ゃゅょぁぃぅぇぉゎャュョァィゥェォヮヵヶっッ';
+      const small='ゃゅょぁぃぅぇぉゎャュョァィゥェォヮヵヶ';
       const result=[];
       let pos=0;
       counts.forEach(count=>{
